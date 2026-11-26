@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S7](README.md) · 2h · templates, items, runs and one answer per item sync.
-- iOS side: [F12 Checklists](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S7-checklists-devices-diagnostics/F12-checklists.md). Contract: [01-api §6.3](../../feature-docs/01-api.md#iii-synced-tables).
+- iOS side: [F12 Checklists](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S7-checklists-devices-diagnostics/F12-checklists.md). Contract: [01-api §F.III](../../feature-docs/01-api.md#iii-synced-tables).
 
 </dd></dl>
 

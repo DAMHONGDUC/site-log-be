@@ -45,12 +45,12 @@ flowchart LR
 
 | Task | What | Guide | Hours | Status |
 |---|---|---|---|---|
-| F15.1 | Hub | [F15 §1](F15-realtime.md#b-hub) | 2 | not start |
-| F15.2 | `/ws` route, app, main | [F15 §2](F15-realtime.md#c-websocket-route) | 2 | not start |
-| F15.3 | Worker: verify, abandoned (split: claim · hash · loop) | [F15 §3](F15-realtime.md#d-worker) | 2.5 | not start |
-| F15.4 | Worker container, tests | [F15 §4](F15-realtime.md#e-run-the-worker-on-the-server) | 1.5 | not start |
-| F16.1 | Firebase setup, devices | [F16 §1–2](F16-push.md#b-firebase-setup) | 1.5 | not start |
-| F16.2 | Sending, tests | [F16 §3](F16-push.md#d-sending) | 1.5 | not start |
+| F15.1 | Hub | [F15 §B](F15-realtime.md#b-hub) | 2 | not start |
+| F15.2 | `/ws` route, app, main | [F15 §C](F15-realtime.md#c-websocket-route) | 2 | not start |
+| F15.3 | Worker: verify, abandoned (split: claim · hash · loop) | [F15 §D](F15-realtime.md#d-worker) | 2.5 | not start |
+| F15.4 | Worker container, tests | [F15 §E](F15-realtime.md#e-run-the-worker-on-the-server) | 1.5 | not start |
+| F16.1 | Firebase setup, devices | [F16 §B–C](F16-push.md#b-firebase-setup) | 1.5 | not start |
+| F16.2 | Sending, tests | [F16 §D](F16-push.md#d-sending) | 1.5 | not start |
 
 </dd></dl>
 

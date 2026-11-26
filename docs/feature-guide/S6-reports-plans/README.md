@@ -44,8 +44,8 @@ flowchart LR
 
 | Task | What | Guide | Hours | Status |
 |---|---|---|---|---|
-| F10.1 | Branding table and entry | [F10 §1](F10-reports-verify.md#b-branding-table) | 1 | not start |
-| F10.2 | `GET /verify/:code` | [F10 §2](F10-reports-verify.md#c-verify-endpoint) | 2 | not start |
+| F10.1 | Branding table and entry | [F10 §B](F10-reports-verify.md#b-branding-table) | 1 | not start |
+| F10.2 | `GET /verify/:code` | [F10 §C](F10-reports-verify.md#c-verify-endpoint) | 2 | not start |
 | F10.3 | Tests | [F10 Tests](F10-reports-verify.md#d-tests) | 1 | not start |
 | F11.1 | `0008_plan_sheets.sql`, entry, tests | [F11](F11-plans.md) | 2 | not start |
 

@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S8](README.md) · 3h · each app registers its Firebase Cloud Messaging (FCM) token; when the last upload of a session is verified, the user's phones get one push that opens that session.
-- App side: [iOS F16](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S8-realtime-push-quality/F16-push-deeplinks.md) · [Android F16](https://github.com/DAMHONGDUC/site-log-android/blob/main/docs/feature-guide/S8-realtime-push-quality/F16-push-deeplinks.md). Contract: [01-api §10](../../feature-docs/01-api.md#j-devices). Why FCM: [B09](../../feature-docs/00-overview.md#ix-b09--firebase-cloud-messaging-for-push).
+- App side: [iOS F16](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S8-realtime-push-quality/F16-push-deeplinks.md) · [Android F16](https://github.com/DAMHONGDUC/site-log-android/blob/main/docs/feature-guide/S8-realtime-push-quality/F16-push-deeplinks.md). Contract: [01-api §J](../../feature-docs/01-api.md#j-devices). Why FCM: [B09](../../feature-docs/00-overview.md#ix-b09--firebase-cloud-messaging-for-push).
 
 </dd></dl>
 

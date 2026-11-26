@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S8](README.md) · 8h · the app learns upload state over a WebSocket; a worker re-reads every stored file and proves its hash; abandoned uploads are closed.
-- iOS side: [F15 Realtime](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S8-realtime-push-quality/F15-realtime.md). Contract: [01-api §11](../../feature-docs/01-api.md#k-websocket). Inside: [03 §3–5](../../feature-docs/03-sync-uploads-realtime.md#c-integrity).
+- iOS side: [F15 Realtime](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S8-realtime-push-quality/F15-realtime.md). Contract: [01-api §K](../../feature-docs/01-api.md#k-websocket). Inside: [03 §C–E](../../feature-docs/03-sync-uploads-realtime.md#c-integrity).
 
 </dd></dl>
 
@@ -966,7 +966,7 @@ log.info('worker stopped');
 npm run migrate && npm run worker:dev
 ```
 
-- With the API and the wscat session from step 2 still open, upload a photo (F06 §6): two `jobCompleted` messages arrive, the second with `"verified":true`.
+- With the API and the wscat session from step 2 still open, upload a photo (F06 §G): two `jobCompleted` messages arrive, the second with `"verified":true`.
 
 </dd></dl>
 </details>

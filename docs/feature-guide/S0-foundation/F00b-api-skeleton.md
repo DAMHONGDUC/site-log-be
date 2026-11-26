@@ -11,40 +11,40 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Project files](#1-project-files)
-4. [2. Local Postgres](#2-local-postgres)
-5. [3. Config, logger, database](#3-config-logger-database)
-6. [4. Error contract, app, health](#4-error-contract-app-health)
-7. [5. Migration runner](#5-migration-runner)
-8. [6. Tests](#6-tests)
-9. [7. Docker image](#7-docker-image)
-10. [8. CI](#8-ci)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Project files](#c-project-files)
+4. [2. Local Postgres](#d-local-postgres)
+5. [3. Config, logger, database](#e-config-logger-database)
+6. [4. Error contract, app, health](#f-error-contract-app-health)
+7. [5. Migration runner](#g-migration-runner)
+8. [6. Tests](#h-tests)
+9. [7. Docker image](#i-docker-image)
+10. [8. CI](#j-ci)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** the ground every feature builds on: settings, database, error contract, migrations, tests, image, CI.
 - **Demo:** `curl localhost:3000/health` → `{"status":"ok"}`; `npm test` green; a PR runs CI.
-- **Specs:** [00-overview](../../feature-docs/00-overview.md) (stack, conventions), [01-api §2](../../feature-docs/01-api.md#2-error-contract) (error contract).
+- **Specs:** [00-overview](../../feature-docs/00-overview.md) (stack, conventions), [01-api §2](../../feature-docs/01-api.md#b-error-contract) (error contract).
 - **How to use:** per file, answer **Think**, write it, open **Hint 1 → 3** only when stuck, compare with **Code**, then do **Try**.
 - **File tags:** <b class="tag-new">New</b> create · <b class="tag-edit">Edit</b> change the part shown · <b class="tag-replace">Replace</b> overwrite · <b class="tag-check">Check</b> already there, compare only.
 
 | Step | Hours | Builds | Check |
 |---|---|---|---|
-| [1](#1-project-files) | 0.5 | `package.json`, TypeScript, ESLint, Prettier | `npx tsc -v` |
-| [2](#2-local-postgres) | 0.5 | Postgres 16 in Docker | `docker compose ps` healthy |
-| [3](#3-config-logger-database) | 1 | `config.ts`, `logger.ts`, `db.ts` | `npm run typecheck` |
-| [4](#4-error-contract-app-health) | 1 | `errors.ts`, `app.ts`, `routes/health.ts`, `main.ts` | `curl localhost:3000/health` |
-| [5](#5-migration-runner) | 1 | `migrate.ts`, `migrations/` | `npm run migrate` |
-| [6](#6-tests) | 0.5 | vitest, test database, first tests | `npm test` |
-| [7](#7-docker-image) | 0.25 | `Dockerfile` | `docker build .` |
-| [8](#8-ci) | 0.25 | `.github/workflows/ci.yml` | a PR is green |
+| [1](#c-project-files) | 0.5 | `package.json`, TypeScript, ESLint, Prettier | `npx tsc -v` |
+| [2](#d-local-postgres) | 0.5 | Postgres 16 in Docker | `docker compose ps` healthy |
+| [3](#e-config-logger-database) | 1 | `config.ts`, `logger.ts`, `db.ts` | `npm run typecheck` |
+| [4](#f-error-contract-app-health) | 1 | `errors.ts`, `app.ts`, `routes/health.ts`, `main.ts` | `curl localhost:3000/health` |
+| [5](#g-migration-runner) | 1 | `migrate.ts`, `migrations/` | `npm run migrate` |
+| [6](#h-tests) | 0.5 | vitest, test database, first tests | `npm test` |
+| [7](#i-docker-image) | 0.25 | `Dockerfile` | `docker build .` |
+| [8](#j-ci) | 0.25 | `.github/workflows/ci.yml` | a PR is green |
 
 ```mermaid
 flowchart LR
@@ -59,7 +59,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -86,11 +86,11 @@ site-log-be/
 
 </dd></dl>
 
-## 1. Project files
+## C. Project files
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -114,7 +114,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -395,11 +395,11 @@ infra/cdk.out/
 
 </dd></dl>
 
-## 2. Local Postgres
+## D. Local Postgres
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -419,7 +419,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -489,11 +489,11 @@ docker compose ps
 
 </dd></dl>
 
-## 3. Config, logger, database
+## E. Config, logger, database
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -517,7 +517,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -838,11 +838,11 @@ npm run typecheck
 
 </dd></dl>
 
-## 4. Error contract, app, health
+## F. Error contract, app, health
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -872,7 +872,7 @@ sequenceDiagram
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -1149,11 +1149,11 @@ curl -s localhost:3000/nope
 
 </dd></dl>
 
-## 5. Migration runner
+## G. Migration runner
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1177,7 +1177,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -1340,11 +1340,11 @@ npm run migrate
 
 </dd></dl>
 
-## 6. Tests
+## H. Tests
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1369,7 +1369,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -1602,11 +1602,11 @@ npm test
 
 </dd></dl>
 
-## 7. Docker image
+## I. Docker image
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1627,7 +1627,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -1716,11 +1716,11 @@ docker build -t sitelog-api .
 
 </dd></dl>
 
-## 8. CI
+## J. CI
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1741,7 +1741,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -1836,7 +1836,7 @@ git checkout -b feature/f00-skeleton && git add . && git commit -m "feat: api - 
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 

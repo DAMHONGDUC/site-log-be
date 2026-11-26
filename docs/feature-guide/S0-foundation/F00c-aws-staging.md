@@ -11,19 +11,19 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. CDK project](#1-cdk-project)
-4. [2. Dev bucket and shared stack](#2-dev-bucket-and-shared-stack)
-5. [3. Staging stack](#3-staging-stack)
-6. [4. Server files](#4-server-files)
-7. [5. DNS and secrets](#5-dns-and-secrets)
-8. [6. Deploy workflow](#6-deploy-workflow)
-9. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. CDK project](#c-cdk-project)
+4. [2. Dev bucket and shared stack](#d-dev-bucket-and-shared-stack)
+5. [3. Staging stack](#e-staging-stack)
+6. [4. Server files](#f-server-files)
+7. [5. DNS and secrets](#g-dns-and-secrets)
+8. [6. Deploy workflow](#h-deploy-workflow)
+9. [Feature done](#i-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -33,12 +33,12 @@
 
 | Step | Builds | Check |
 |---|---|---|
-| [1](#1-cdk-project) | `infra/` CDK app | `npx cdk synth` lists the stacks |
-| [2](#2-dev-bucket-and-shared-stack) | Bootstrap, `SiteLog-Dev` bucket, `SiteLog-Shared` (ECR, GitHub role) | `aws s3 ls` shows `sitelog-dev-…` |
-| [3](#3-staging-stack) | `SiteLog-Staging`: VPC, RDS, S3, EC2, IAM, logs | `cdk deploy` prints `PublicIpAddress` |
-| [4](#4-server-files) | `deploy/compose.yml`, `Caddyfile`, `deploy.sh` | image contains `/app/deploy` |
-| [5](#5-dns-and-secrets) | DNS `A` record, Firebase key in SSM | `dig +short api-staging.<domain>` = the IP |
-| [6](#6-deploy-workflow) | `deploy.yml`, `ssm-deploy.sh`, GitHub variables | merge → green deploy → health from the iPhone |
+| [1](#c-cdk-project) | `infra/` CDK app | `npx cdk synth` lists the stacks |
+| [2](#d-dev-bucket-and-shared-stack) | Bootstrap, `SiteLog-Dev` bucket, `SiteLog-Shared` (ECR, GitHub role) | `aws s3 ls` shows `sitelog-dev-…` |
+| [3](#e-staging-stack) | `SiteLog-Staging`: VPC, RDS, S3, EC2, IAM, logs | `cdk deploy` prints `PublicIpAddress` |
+| [4](#f-server-files) | `deploy/compose.yml`, `Caddyfile`, `deploy.sh` | image contains `/app/deploy` |
+| [5](#g-dns-and-secrets) | DNS `A` record, Firebase key in SSM | `dig +short api-staging.<domain>` = the IP |
+| [6](#h-deploy-workflow) | `deploy.yml`, `ssm-deploy.sh`, GitHub variables | merge → green deploy → health from the iPhone |
 
 ```mermaid
 flowchart LR
@@ -52,7 +52,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -76,11 +76,11 @@ site-log-be/
 
 </dd></dl>
 
-## 1. CDK project
+## C. CDK project
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -103,7 +103,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -252,7 +252,7 @@ new EnvStack(app, 'SiteLog-Staging', { env, envName: 'staging', settings: stagin
 
 <b>Think</b>
 
-- Why `BLOCK_ALL` public access when the app must read photos? (How does the app read them? See [01-api §8](../../feature-docs/01-api.md#8-media-urls).)
+- Why `BLOCK_ALL` public access when the app must read photos? (How does the app read them? See [01-api §8](../../feature-docs/01-api.md#h-media-urls).)
 
 <details open>
 <summary><b>Hint 2 · APIs</b></summary>
@@ -409,11 +409,11 @@ npx cdk synth --quiet
 
 </dd></dl>
 
-## 2. Dev bucket and shared stack
+## D. Dev bucket and shared stack
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -434,7 +434,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -469,11 +469,11 @@ npx cdk deploy SiteLog-Dev SiteLog-Shared
 
 </dd></dl>
 
-## 3. Staging stack
+## E. Staging stack
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -502,7 +502,7 @@ flowchart TB
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -766,11 +766,11 @@ npx cdk deploy SiteLog-Staging
 
 </dd></dl>
 
-## 4. Server files
+## F. Server files
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -800,7 +800,7 @@ sequenceDiagram
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -970,11 +970,11 @@ docker build -t sitelog-api . && docker run --rm sitelog-api ls /app/deploy
 
 </dd></dl>
 
-## 5. DNS and secrets
+## G. DNS and secrets
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -988,7 +988,7 @@ docker build -t sitelog-api . && docker run --rm sitelog-api ls /app/deploy
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -1031,11 +1031,11 @@ aws ssm get-parameters-by-path --path /sitelog/staging --query 'Parameters[].Nam
 
 </dd></dl>
 
-## 6. Deploy workflow
+## H. Deploy workflow
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1058,7 +1058,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -1224,7 +1224,7 @@ curl -i https://api-staging.<domain>/health
 
 </dd></dl>
 
-## Feature done
+## I. Feature done
 
 <dl><dd>
 

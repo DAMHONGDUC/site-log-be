@@ -11,17 +11,17 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Tools on the Mac](#1-tools-on-the-mac)
-3. [2. AWS account and login](#2-aws-account-and-login)
-4. [3. Firebase project](#3-firebase-project)
-5. [4. Domain](#4-domain)
-6. [5. Repository](#5-repository)
-7. [Done](#done)
+1. [Overview](#a-overview)
+2. [1. Tools on the Mac](#b-tools-on-the-mac)
+3. [2. AWS account and login](#c-aws-account-and-login)
+4. [3. Firebase project](#d-firebase-project)
+5. [4. Domain](#e-domain)
+6. [5. Repository](#f-repository)
+7. [Done](#g-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -45,7 +45,7 @@ flowchart LR
 
 </dd></dl>
 
-## 1. Tools on the Mac
+## B. Tools on the Mac
 
 <dl><dd>
 
@@ -75,7 +75,7 @@ docker compose version
 
 </dd></dl>
 
-## 2. AWS account and login
+## C. AWS account and login
 
 <dl><dd>
 
@@ -119,7 +119,7 @@ aws sts get-caller-identity --profile sitelog
 
 </dd></dl>
 
-## 3. Firebase project
+## D. Firebase project
 
 <dl><dd>
 
@@ -144,7 +144,7 @@ base64 -i ~/secrets/sitelog-dev-service-account.json | pbcopy
 
 </dd></dl>
 
-## 4. Domain
+## E. Domain
 
 <dl><dd>
 
@@ -157,7 +157,7 @@ base64 -i ~/secrets/sitelog-dev-service-account.json | pbcopy
 
 </dd></dl>
 
-## 5. Repository
+## F. Repository
 
 <dl><dd>
 
@@ -173,7 +173,7 @@ cd ~/Documents/GitHub/BE/site-log-be && code .
 
 </dd></dl>
 
-## Done
+## G. Done
 
 <dl><dd>
 

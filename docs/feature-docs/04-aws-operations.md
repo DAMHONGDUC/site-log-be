@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Every AWS resource, setting and secret of the backend, how a deploy works, and how to run it day to day.
-- All resources come from the CDK app in `infra/` ([B03](00-overview.md#b03--aws-cdk-for-every-aws-resource)). Region: `ap-southeast-1`.
+- All resources come from the CDK app in `infra/` ([B03](00-overview.md#iii-b03--aws-cdk-for-every-aws-resource)). Region: `ap-southeast-1`.
 
 </dd></dl>
 
@@ -11,18 +11,18 @@
 
 <dl><dd>
 
-1. [Stacks](#1-stacks)
-2. [Network](#2-network)
-3. [Configuration](#3-configuration)
-4. [Secrets](#4-secrets)
-5. [Deploy](#5-deploy)
-6. [Logs and alarms](#6-logs-and-alarms)
-7. [Backups](#7-backups)
-8. [Runbook](#8-runbook)
+1. [Stacks](#a-stacks)
+2. [Network](#b-network)
+3. [Configuration](#c-configuration)
+4. [Secrets](#d-secrets)
+5. [Deploy](#e-deploy)
+6. [Logs and alarms](#f-logs-and-alarms)
+7. [Backups](#g-backups)
+8. [Runbook](#h-runbook)
 
 </dd></dl>
 
-## 1. Stacks
+## A. Stacks
 
 <dl><dd>
 
@@ -36,7 +36,7 @@
 
 </dd></dl>
 
-## 2. Network
+## B. Network
 
 <dl><dd>
 
@@ -67,7 +67,7 @@ flowchart TB
 
 </dd></dl>
 
-## 3. Configuration
+## C. Configuration
 
 <dl><dd>
 
@@ -90,7 +90,7 @@ flowchart TB
 | `VERIFY_MIN_DELAY_MS` · `VERIFY_RATE_LIMIT_PER_MINUTE` | `300` · `30` | — | `/verify` timing and limit |
 | `UPLOAD_RATE_LIMIT_PER_MINUTE` | `600` | — | Begins per user |
 | `MAX_SOCKETS_PER_USER` | `5` | — | WebSocket cap |
-| `INVITE_FROM_EMAIL` · `INVITE_BASE_URL` | — | `instance.env` | Sender (an Amazon SES verified identity) and link base for member invitations ([05 §5](05-team-and-roles.md#5-invitations-and-sign-in)) |
+| `INVITE_FROM_EMAIL` · `INVITE_BASE_URL` | — | `instance.env` | Sender (an Amazon SES verified identity) and link base for member invitations ([05 §5](05-team-and-roles.md#e-invitations-and-sign-in)) |
 | `INVITE_TTL_DAYS` | `7` | — | Invitation lifetime |
 | `ENV_NAME`, `API_DOMAIN`, `ECR_REPOSITORY`, `DB_SECRET_ARN` | — | `instance.env` | Used by `deploy.sh` and Caddy |
 
@@ -98,7 +98,7 @@ flowchart TB
 
 </dd></dl>
 
-## 4. Secrets
+## D. Secrets
 
 <dl><dd>
 
@@ -112,7 +112,7 @@ flowchart TB
 
 </dd></dl>
 
-## 5. Deploy
+## E. Deploy
 
 <dl><dd>
 
@@ -142,7 +142,7 @@ sequenceDiagram
 
 </dd></dl>
 
-## 6. Logs and alarms
+## F. Logs and alarms
 
 <dl><dd>
 
@@ -172,7 +172,7 @@ fields @timestamp, msg, uid, uploadId, res.statusCode, err.message
 
 </dd></dl>
 
-## 7. Backups
+## G. Backups
 
 <dl><dd>
 
@@ -186,7 +186,7 @@ fields @timestamp, msg, uid, uploadId, res.statusCode, err.message
 
 </dd></dl>
 
-## 8. Runbook
+## H. Runbook
 
 <dl><dd>
 

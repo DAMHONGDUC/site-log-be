@@ -2,8 +2,8 @@
 
 <dl><dd>
 
-- PostgreSQL 16. Every change is a numbered file in `migrations/`, run once, forward only ([B08](00-overview.md#b08--own-migration-runner-instead-of-a-library)).
-- Field-by-field contract of the synced tables: [01-api §6.3](01-api.md#63-synced-tables).
+- PostgreSQL 16. Every change is a numbered file in `migrations/`, run once, forward only ([B08](00-overview.md#viii-b08--own-migration-runner-instead-of-a-library)).
+- Field-by-field contract of the synced tables: [01-api §6.3](01-api.md#iii-synced-tables).
 
 </dd></dl>
 
@@ -11,15 +11,15 @@
 
 <dl><dd>
 
-1. [Migrations](#1-migrations)
-2. [Synced tables](#2-synced-tables)
-3. [Server-only tables](#3-server-only-tables)
-4. [Relations](#4-relations)
-5. [Rules](#5-rules)
+1. [Migrations](#a-migrations)
+2. [Synced tables](#b-synced-tables)
+3. [Server-only tables](#c-server-only-tables)
+4. [Relations](#d-relations)
+5. [Rules](#e-rules)
 
 </dd></dl>
 
-## 1. Migrations
+## A. Migrations
 
 <dl><dd>
 
@@ -42,7 +42,7 @@
 
 </dd></dl>
 
-## 2. Synced tables
+## B. Synced tables
 
 <dl><dd>
 
@@ -58,11 +58,11 @@
 | `deleted_at` | `timestamptz` | App (delete) | Tombstone, purged after 90 days |
 
 - Index `(project_id, rev)` on every synced table makes pull fast. `phrases` keep a `uid` column instead of `project_id`: they are personal.
-- Business columns: [01-api §6.3](01-api.md#63-synced-tables); exact SQL: the migration files.
+- Business columns: [01-api §6.3](01-api.md#iii-synced-tables); exact SQL: the migration files.
 
 </dd></dl>
 
-## 3. Server-only tables
+## C. Server-only tables
 
 <dl><dd>
 
@@ -91,7 +91,7 @@
 
 </dd></dl>
 
-## 4. Relations
+## D. Relations
 
 <dl><dd>
 
@@ -116,7 +116,7 @@ erDiagram
 
 </dd></dl>
 
-## 5. Rules
+## E. Rules
 
 <dl><dd>
 

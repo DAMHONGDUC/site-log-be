@@ -10,24 +10,24 @@
 
 <dl><dd>
 
-1. [Sync](#1-sync)
-2. [Uploads](#2-uploads)
-3. [Integrity](#3-integrity)
-4. [Realtime](#4-realtime)
-5. [Background jobs](#5-background-jobs)
-6. [Security rules](#6-security-rules)
+1. [Sync](#a-sync)
+2. [Uploads](#b-uploads)
+3. [Integrity](#c-integrity)
+4. [Realtime](#d-realtime)
+5. [Background jobs](#e-background-jobs)
+6. [Security rules](#f-security-rules)
 
 </dd></dl>
 
-## 1. Sync
+## A. Sync
 
 <dl><dd>
 
-### 1.1 Revisions
+### I. Revisions
 
 <dl><dd>
 
-- The company has one counter, `sync_counter.last_rev` ([05 §6](05-team-and-roles.md#6-sync-with-shared-projects)). Every row a push writes gets the next number in `rev`.
+- The company has one counter, `sync_counter.last_rev` ([05 §6](05-team-and-roles.md#f-sync-with-shared-projects)). Every row a push writes gets the next number in `rev`.
 - A push first locks the `sync_counter` row (`select … for update`). A second push waits, so revs are committed in order.
 
 | Why not a timestamp or a sequence | What goes wrong |
@@ -37,7 +37,7 @@
 
 </dd></dl>
 
-### 1.2 Pull
+### II. Pull
 
 <dl><dd>
 
@@ -56,7 +56,7 @@ flowchart LR
 
 </dd></dl>
 
-### 1.3 Push
+### III. Push
 
 <dl><dd>
 
@@ -94,7 +94,7 @@ sequenceDiagram
 
 </dd></dl>
 
-## 2. Uploads
+## B. Uploads
 
 <dl><dd>
 
@@ -132,7 +132,7 @@ sequenceDiagram
 
 </dd></dl>
 
-## 3. Integrity
+## C. Integrity
 
 <dl><dd>
 
@@ -147,7 +147,7 @@ sequenceDiagram
 
 </dd></dl>
 
-## 4. Realtime
+## D. Realtime
 
 <dl><dd>
 
@@ -167,7 +167,7 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Background jobs
+## E. Background jobs
 
 <dl><dd>
 
@@ -181,7 +181,7 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Security rules
+## F. Security rules
 
 <dl><dd>
 

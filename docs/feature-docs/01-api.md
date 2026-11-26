@@ -11,23 +11,23 @@
 
 <dl><dd>
 
-1. [Conventions](#1-conventions)
-2. [Error contract](#2-error-contract)
-3. [Endpoints](#3-endpoints)
-4. [Health](#4-health)
-5. [Account](#5-account)
-6. [Sync](#6-sync)
-7. [Uploads](#7-uploads)
-8. [Media URLs](#8-media-urls)
-9. [Verify](#9-verify)
-10. [Devices](#10-devices)
-11. [WebSocket](#11-websocket)
-12. [Shared constants](#12-shared-constants)
-13. [Team](#13-team)
+1. [Conventions](#a-conventions)
+2. [Error contract](#b-error-contract)
+3. [Endpoints](#c-endpoints)
+4. [Health](#d-health)
+5. [Account](#e-account)
+6. [Sync](#f-sync)
+7. [Uploads](#g-uploads)
+8. [Media URLs](#h-media-urls)
+9. [Verify](#i-verify)
+10. [Devices](#j-devices)
+11. [WebSocket](#k-websocket)
+12. [Shared constants](#l-shared-constants)
+13. [Team](#m-team)
 
 </dd></dl>
 
-## 1. Conventions
+## A. Conventions
 
 <dl><dd>
 
@@ -48,7 +48,7 @@
 
 </dd></dl>
 
-## 2. Error contract
+## B. Error contract
 
 <dl><dd>
 
@@ -74,7 +74,7 @@
 
 </dd></dl>
 
-## 3. Endpoints
+## C. Endpoints
 
 <dl><dd>
 
@@ -106,7 +106,7 @@
 
 </dd></dl>
 
-## 4. Health
+## D. Health
 
 <dl><dd>
 
@@ -114,11 +114,11 @@
 
 </dd></dl>
 
-## 5. Account
+## E. Account
 
 <dl><dd>
 
-- `DELETE /account` → aborts the caller's unfinished uploads, deletes their phrases, devices and the Firebase user, and marks the member removed. Photos, issues and reports they made belong to the company and stay, shown as made by a former member ([05 §8](05-team-and-roles.md#8-removing-a-member-deleting-an-account)). Safe to repeat; a repeat returns zeros. The last Admin gets `409 last_admin`.
+- `DELETE /account` → aborts the caller's unfinished uploads, deletes their phrases, devices and the Firebase user, and marks the member removed. Photos, issues and reports they made belong to the company and stay, shown as made by a former member ([05 §8](05-team-and-roles.md#h-removing-a-member-deleting-an-account)). Safe to repeat; a repeat returns zeros. The last Admin gets `409 last_admin`.
 
 ```json
 { "abortedUploads": 1, "deletedRows": 18 }
@@ -128,11 +128,11 @@
 
 </dd></dl>
 
-## 6. Sync
+## F. Sync
 
 <dl><dd>
 
-### 6.1 Pull
+### I. Pull
 
 <dl><dd>
 
@@ -166,7 +166,7 @@ POST /sync/pull
 
 </dd></dl>
 
-### 6.2 Push
+### II. Push
 
 <dl><dd>
 
@@ -210,7 +210,7 @@ POST /sync/push
 | `unknown_field:<name>` | A field the table does not have |
 | `invalid_row:<code>` | A value or rule broke: `23502` missing value, `23514` rule (e.g. half a pin), `23505` duplicate, `22…` wrong type |
 | `missing_parent` | A referenced row is not on the server and not in the batch |
-| `forbidden:<action>` | The project is not reachable, or the role may not do this ([05 §3](05-team-and-roles.md#3-permissions)) |
+| `forbidden:<action>` | The project is not reachable, or the role may not do this ([05 §3](05-team-and-roles.md#c-permissions)) |
 
 - Rules the server applies, whatever the timestamps say:
   - `sessions.state` only moves forward: `draft < active < closed < exported`.
@@ -219,7 +219,7 @@ POST /sync/push
 
 </dd></dl>
 
-### 6.3 Synced tables
+### III. Synced tables
 
 <dl><dd>
 
@@ -241,7 +241,7 @@ POST /sync/push
 | `checklist_results` | `runId`, `templateItemId`, `outcome` (`pass` · `fail` · `na` · `null`), `note`, `issueId`, `answeredAt` | `runId`, `templateItemId` | `runId` + `templateItemId` | F12 |
 
 - Every pulled row also carries `id`, `rev`, `clientUpdatedAt`, `deletedAt` and `createdBy` (the member who made it, set by the server).
-- Pull returns only rows of reachable projects; `phrases` are personal and sync only to their owner ([05 §6](05-team-and-roles.md#6-sync-with-shared-projects)).
+- Pull returns only rows of reachable projects; `phrases` are personal and sync only to their owner ([05 §6](05-team-and-roles.md#f-sync-with-shared-projects)).
 - A pin is `planSheetId` + `pinX` + `pinY` (each 0…1) together, or all three `null`.
 - `latitude` and `longitude` are both set or both `null`.
 
@@ -249,11 +249,11 @@ POST /sync/push
 
 </dd></dl>
 
-## 7. Uploads
+## G. Uploads
 
 <dl><dd>
 
-### 7.1 Keys
+### I. Keys
 
 <dl><dd>
 
@@ -263,11 +263,11 @@ POST /sync/push
 | Plan sheet | `projects/{projectId}/plans/{sheetId}.{pdf·jpg·png·heic}` |
 | Branding logo | `company/branding/{logoId}.{png·jpg}` |
 
-- Any other shape, `..` or a leading `/` → `400 invalid_key`; a project the caller may not write ([05 §3](05-team-and-roles.md#3-permissions)) → `403 forbidden`.
+- Any other shape, `..` or a leading `/` → `400 invalid_key`; a project the caller may not write ([05 §3](05-team-and-roles.md#c-permissions)) → `403 forbidden`.
 
 </dd></dl>
 
-### 7.2 Begin
+### II. Begin
 
 <dl><dd>
 
@@ -299,7 +299,7 @@ POST /uploads
 
 </dd></dl>
 
-### 7.3 Refresh part URLs (F07)
+### III. Refresh part URLs (F07)
 
 <dl><dd>
 
@@ -313,7 +313,7 @@ POST /uploads/:id/parts/refresh
 
 </dd></dl>
 
-### 7.4 Complete
+### IV. Complete
 
 <dl><dd>
 
@@ -332,7 +332,7 @@ POST /uploads/:id/complete
 
 </dd></dl>
 
-### 7.5 Abort
+### V. Abort
 
 <dl><dd>
 
@@ -342,7 +342,7 @@ POST /uploads/:id/complete
 
 </dd></dl>
 
-## 8. Media URLs
+## H. Media URLs
 
 <dl><dd>
 
@@ -356,7 +356,7 @@ POST /media/urls
 
 </dd></dl>
 
-## 9. Verify
+## I. Verify
 
 <dl><dd>
 
@@ -378,7 +378,7 @@ GET /verify/K7M2QX9HTP
 
 </dd></dl>
 
-## 10. Devices
+## J. Devices
 
 <dl><dd>
 
@@ -417,7 +417,7 @@ POST /devices
 
 </dd></dl>
 
-## 11. WebSocket
+## K. WebSocket
 
 <dl><dd>
 
@@ -446,11 +446,11 @@ POST /devices
 
 </dd></dl>
 
-## 12. Shared constants
+## L. Shared constants
 
 <dl><dd>
 
-- These must match on both sides; the backend reads them from its environment ([04-aws-operations](04-aws-operations.md#3-configuration)).
+- These must match on both sides; the backend reads them from its environment ([04-aws-operations](04-aws-operations.md#c-configuration)).
 
 | Constant | Value | iOS | Android |
 |---|---|---|---|
@@ -465,7 +465,7 @@ POST /devices
 
 </dd></dl>
 
-## 13. Team
+## M. Team
 
 <dl><dd>
 

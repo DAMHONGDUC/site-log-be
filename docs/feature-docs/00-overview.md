@@ -11,18 +11,18 @@
 
 <dl><dd>
 
-1. [Role](#1-role)
-2. [Architecture](#2-architecture)
-3. [Stack](#3-stack)
-4. [Decisions](#4-decisions)
-5. [Environments](#5-environments)
-6. [Cost](#6-cost)
-7. [Conventions](#7-conventions)
-8. [Beginner terms](#8-beginner-terms)
+1. [Role](#a-role)
+2. [Architecture](#b-architecture)
+3. [Stack](#c-stack)
+4. [Decisions](#d-decisions)
+5. [Environments](#e-environments)
+6. [Cost](#f-cost)
+7. [Conventions](#g-conventions)
+8. [Beginner terms](#h-beginner-terms)
 
 </dd></dl>
 
-## 1. Role
+## A. Role
 
 <dl><dd>
 
@@ -38,7 +38,7 @@
 
 </dd></dl>
 
-## 2. Architecture
+## B. Architecture
 
 <dl><dd>
 
@@ -74,7 +74,7 @@ flowchart LR
 
 </dd></dl>
 
-## 3. Stack
+## C. Stack
 
 <dl><dd>
 
@@ -87,7 +87,7 @@ flowchart LR
 | Migrations | Numbered `.sql` files, a 60-line runner (`src/migrate.ts`) | — |
 | Files | Amazon S3, `@aws-sdk/client-s3` + `s3-request-presigner` | 3.1162 |
 | Tokens | `firebase-admin` | 14.5 |
-| Push | Firebase Cloud Messaging through `firebase-admin/messaging` ([B09](#b09--firebase-cloud-messaging-for-push)) | firebase-admin 14.5 |
+| Push | Firebase Cloud Messaging through `firebase-admin/messaging` ([B09](#ix-b09--firebase-cloud-messaging-for-push)) | firebase-admin 14.5 |
 | Logs | pino (built into Fastify), JSON | pino 10.4 |
 | Tests | vitest, `aws-sdk-client-mock`, a real Postgres | vitest 5.1 |
 | Lint · format | ESLint (`typescript-eslint`) · Prettier | 10.14 · 3.9 |
@@ -97,11 +97,11 @@ flowchart LR
 
 </dd></dl>
 
-## 4. Decisions
+## D. Decisions
 
 <dl><dd>
 
-### B01 — Node + PostgreSQL, hand-written sync
+### I. B01 — Node + PostgreSQL, hand-written sync
 
 <dl><dd>
 
@@ -116,7 +116,7 @@ flowchart LR
 
 </dd></dl>
 
-### B02 — EC2 + Docker Compose, not ECS Fargate
+### II. B02 — EC2 + Docker Compose, not ECS Fargate
 
 <dl><dd>
 
@@ -132,7 +132,7 @@ flowchart LR
 
 </dd></dl>
 
-### B03 — AWS CDK for every AWS resource
+### III. B03 — AWS CDK for every AWS resource
 
 <dl><dd>
 
@@ -141,7 +141,7 @@ flowchart LR
 
 </dd></dl>
 
-### B04 — S3 instead of Cloudflare R2
+### IV. B04 — S3 instead of Cloudflare R2
 
 <dl><dd>
 
@@ -151,7 +151,7 @@ flowchart LR
 
 </dd></dl>
 
-### B05 — Firebase Auth stays the identity provider
+### V. B05 — Firebase Auth stays the identity provider
 
 <dl><dd>
 
@@ -160,7 +160,7 @@ flowchart LR
 
 </dd></dl>
 
-### B06 — Caddy in front of the API
+### VI. B06 — Caddy in front of the API
 
 <dl><dd>
 
@@ -169,7 +169,7 @@ flowchart LR
 
 </dd></dl>
 
-### B07 — One image, API and worker as two containers
+### VII. B07 — One image, API and worker as two containers
 
 <dl><dd>
 
@@ -178,7 +178,7 @@ flowchart LR
 
 </dd></dl>
 
-### B08 — Own migration runner instead of a library
+### VIII. B08 — Own migration runner instead of a library
 
 <dl><dd>
 
@@ -187,7 +187,7 @@ flowchart LR
 
 </dd></dl>
 
-### B09 — Firebase Cloud Messaging for push
+### IX. B09 — Firebase Cloud Messaging for push
 
 <dl><dd>
 
@@ -201,7 +201,7 @@ flowchart LR
 
 </dd></dl>
 
-### B10 — One company, four roles, shared projects
+### X. B10 — One company, four roles, shared projects
 
 <dl><dd>
 
@@ -219,7 +219,7 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Environments
+## E. Environments
 
 <dl><dd>
 
@@ -234,7 +234,7 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Cost
+## F. Cost
 
 <dl><dd>
 
@@ -261,14 +261,14 @@ flowchart LR
 
 </dd></dl>
 
-## 7. Conventions
+## G. Conventions
 
 <dl><dd>
 
 | Rule | Detail |
 |---|---|
 | Naming | Files `kebab-case.ts`; types `PascalCase`; functions `camelCase`; SQL `snake_case`; JSON `camelCase` |
-| Errors | Routes throw `AppError` helpers (`badRequest`, `notFound`…); one error handler turns them into the [error contract](01-api.md#2-error-contract) |
+| Errors | Routes throw `AppError` helpers (`badRequest`, `notFound`…); one error handler turns them into the [error contract](01-api.md#b-error-contract) |
 | 400 and 404 | Only for permanent problems: the app aborts an upload on them |
 | SQL | Parameterized (`$1`) only; every user query filters `uid` |
 | Logging | Every action logs one line with ids (`uid`, `uploadId`, counts, `elapsedMs`); every `catch` logs; never tokens, URLs or service-account JSON; never `console` |
@@ -281,7 +281,7 @@ flowchart LR
 
 </dd></dl>
 
-## 8. Beginner terms
+## H. Beginner terms
 
 <dl><dd>
 

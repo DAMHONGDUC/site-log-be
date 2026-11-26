@@ -28,7 +28,7 @@ export interface MemberEventRow {
 const actor = alias(members, TABLE_ALIAS.actor);
 const subject = alias(members, TABLE_ALIAS.subject);
 
-// Append-only audit (05 §9): who did what to whom, when. Never updated, never deleted.
+// Append-only audit (05 §I): who did what to whom, when. Never updated, never deleted.
 export class MemberEventRepository {
   constructor(private readonly db: SqlDb) {}
 

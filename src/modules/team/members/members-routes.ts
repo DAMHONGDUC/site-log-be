@@ -7,7 +7,7 @@ import { Schemas } from '../../../core/http/schemas.js';
 import { ACTION } from '../../../constants/domain/roles.js';
 import { LOG } from '../../../constants/messages/log.js';
 
-// F19 member calls (01-api §13): who am I, the team, roles, projects, activity.
+// F19 member calls (01-api §M): who am I, the team, roles, projects, activity.
 export const memberRoutes: FastifyPluginAsync = async (app) => {
   const { deps, guards } = app;
   const typed = app.withTypeProvider<TypeBoxTypeProvider>();

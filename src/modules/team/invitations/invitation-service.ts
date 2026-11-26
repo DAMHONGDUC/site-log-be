@@ -16,7 +16,7 @@ import { MEMBER_EVENT_TYPE } from '../../../constants/data/enums.js';
 import { ERROR_TEXT } from '../../../constants/messages/error-text.js';
 import { REACH_ALL } from '../../../constants/domain/team.js';
 
-// Invitations (05 §5): create, preview before sign-in, accept, resend, cancel.
+// Invitations (05 §E): create, preview before sign-in, accept, resend, cancel.
 export class InvitationService {
   constructor(
     private readonly db: Database,

@@ -11,7 +11,7 @@ import { ACTION } from '../../../constants/domain/roles.js';
 import { LOG } from '../../../constants/messages/log.js';
 import { ERROR_TEXT } from '../../../constants/messages/error-text.js';
 
-// F19 invitation calls (01-api §13, 05 §5).
+// F19 invitation calls (01-api §M, 05 §E).
 export const invitationRoutes: FastifyPluginAsync = async (app) => {
   const { deps, guards } = app;
   const typed = app.withTypeProvider<TypeBoxTypeProvider>();

@@ -11,7 +11,7 @@ export interface PermissionContext {
   ownSameDay?: boolean;
 }
 
-// The permission table of 05-team-and-roles §3 (data in constants/domain/roles.ts).
+// The permission table of 05-team-and-roles §C (data in constants/domain/roles.ts).
 export function can(role: Role, action: Action, context: PermissionContext = {}): boolean {
   if (!ROLE_PERMISSIONS[role].includes(action)) {
     return false;

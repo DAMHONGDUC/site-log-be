@@ -13,7 +13,7 @@ import {
 } from '../../helpers/helpers.js';
 import { pullAs, pushAs, seedProject } from '../../helpers/sync-helpers.js';
 
-// F19: one company, four roles, shared projects (05-team-and-roles, 01-api §13).
+// F19: one company, four roles, shared projects (05-team-and-roles, 01-api §M).
 describe('team and roles', () => {
   let context: TestContext;
 

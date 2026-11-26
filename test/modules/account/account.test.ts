@@ -10,7 +10,7 @@ import {
   type TestContext,
 } from '../../helpers/helpers.js';
 
-// F19 (05 §8): leaving the company keeps the company's rows.
+// F19 (05 §H): leaving the company keeps the company's rows.
 describe('DELETE /account', () => {
   let context: TestContext;
 

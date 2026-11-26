@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S4](README.md) · 6h · files from 5 MiB upload in 8 MiB parts; expired part URLs are refreshed; an abort frees every part.
-- iOS side: [F07 Resumable upload](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S4-resumable-upload/F07-resumable-upload.md). Contract: [01-api §7.2–7.5](../../feature-docs/01-api.md#ii-begin). Flow: [03 §2](../../feature-docs/03-sync-uploads-realtime.md#b-uploads).
+- iOS side: [F07 Resumable upload](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S4-resumable-upload/F07-resumable-upload.md). Contract: [01-api §G.II–G.V](../../feature-docs/01-api.md#ii-begin). Flow: [03 §B](../../feature-docs/03-sync-uploads-realtime.md#b-uploads).
 
 </dd></dl>
 

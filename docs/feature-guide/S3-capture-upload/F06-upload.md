@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S3](README.md) · 8h · the app uploads a file straight to S3 with a presigned URL; `complete` confirms it and issues a verification code — any number of times, same answer.
-- iOS side: [F06 Upload](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S3-capture-upload/F06-upload.md). Contract: [01-api §7–8](../../feature-docs/01-api.md#g-uploads). Inside: [03 §2](../../feature-docs/03-sync-uploads-realtime.md#b-uploads).
+- iOS side: [F06 Upload](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S3-capture-upload/F06-upload.md). Contract: [01-api §G–H](../../feature-docs/01-api.md#g-uploads). Inside: [03 §B](../../feature-docs/03-sync-uploads-realtime.md#b-uploads).
 
 </dd></dl>
 

@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S3](README.md) · 2h · the server table for photo, video and voice-note rows; evidence columns frozen.
-- iOS side: [F05 Capture](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S3-capture-upload/F05-capture.md). Contract: [01-api §6.3](../../feature-docs/01-api.md#iii-synced-tables).
+- iOS side: [F05 Capture](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S3-capture-upload/F05-capture.md). Contract: [01-api §F.III](../../feature-docs/01-api.md#iii-synced-tables).
 
 </dd></dl>
 

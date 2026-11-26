@@ -44,10 +44,10 @@ flowchart LR
 
 | Task | What | Guide | Hours | Status |
 |---|---|---|---|---|
-| F04.1 | `0002_sync_state.sql` | [F04 §1](F04-sync.md#b-revision-counter) | 0.5 | not start |
-| F04.2 | Pull | [F04 §2](F04-sync.md#c-pull) | 2 | not start |
-| F04.3 | Push (split: SQL builders · upsert/delete · batch + fallback) | [F04 §3](F04-sync.md#d-push) | 3.5 | not start |
-| F04.4 | Routes, curl demo | [F04 §4](F04-sync.md#e-routes) | 1 | not start |
+| F04.1 | `0002_sync_state.sql` | [F04 §B](F04-sync.md#b-revision-counter) | 0.5 | not start |
+| F04.2 | Pull | [F04 §C](F04-sync.md#c-pull) | 2 | not start |
+| F04.3 | Push (split: SQL builders · upsert/delete · batch + fallback) | [F04 §D](F04-sync.md#d-push) | 3.5 | not start |
+| F04.4 | Routes, curl demo | [F04 §E](F04-sync.md#e-routes) | 1 | not start |
 | F04.5 | Tests | [F04 Tests](F04-sync.md#f-tests) | 1 | not start |
 
 </dd></dl>

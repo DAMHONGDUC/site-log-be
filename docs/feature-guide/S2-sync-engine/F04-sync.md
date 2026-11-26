@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S2](README.md) · 8h · `/sync/pull` and `/sync/push`: gap-free per-user revisions, last write wins in SQL, tombstones, monotonic session state.
-- iOS side: [F04 Sync engine](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S2-sync-engine/F04-sync-engine.md). Contract: [01-api §6](../../feature-docs/01-api.md#6-sync). Inside: [03 §1](../../feature-docs/03-sync-uploads-realtime.md#1-sync).
+- iOS side: [F04 Sync engine](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S2-sync-engine/F04-sync-engine.md). Contract: [01-api §6](../../feature-docs/01-api.md#f-sync). Inside: [03 §1](../../feature-docs/03-sync-uploads-realtime.md#a-sync).
 
 </dd></dl>
 
@@ -11,17 +11,17 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Revision counter](#1-revision-counter)
-3. [2. Pull](#2-pull)
-4. [3. Push](#3-push)
-5. [4. Routes](#4-routes)
-6. [Tests](#tests)
-7. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [1. Revision counter](#b-revision-counter)
+3. [2. Pull](#c-pull)
+4. [3. Push](#d-push)
+5. [4. Routes](#e-routes)
+6. [Tests](#f-tests)
+7. [Feature done](#g-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -30,11 +30,11 @@
 
 | Step | Hours | Files |
 |---|---|---|
-| [1](#1-revision-counter) | 0.5 | `migrations/0002_sync_state.sql`, `src/modules/account/account-routes.ts` |
-| [2](#2-pull) | 2 | `src/modules/sync/case.ts`, `src/modules/sync/pull.ts` |
-| [3](#3-push) | 3.5 | `src/sync/push.ts` |
-| [4](#4-routes) | 1 | `src/modules/sync/sync-routes.ts`, `src/app.ts` |
-| [Tests](#tests) | 1 | `test/sync-helpers.ts`, `test/sync.test.ts` |
+| [1](#b-revision-counter) | 0.5 | `migrations/0002_sync_state.sql`, `src/modules/account/account-routes.ts` |
+| [2](#c-pull) | 2 | `src/modules/sync/case.ts`, `src/modules/sync/pull.ts` |
+| [3](#d-push) | 3.5 | `src/sync/push.ts` |
+| [4](#e-routes) | 1 | `src/modules/sync/sync-routes.ts`, `src/app.ts` |
+| [Tests](#f-tests) | 1 | `test/sync-helpers.ts`, `test/sync.test.ts` |
 
 ```mermaid
 sequenceDiagram
@@ -51,11 +51,11 @@ sequenceDiagram
 
 </dd></dl>
 
-## 1. Revision counter
+## B. Revision counter
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -69,7 +69,7 @@ sequenceDiagram
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -83,7 +83,7 @@ sequenceDiagram
 
 <b>Think</b>
 
-- Read [03 §1.1](../../feature-docs/03-sync-uploads-realtime.md#11-revisions). In your own words: why would a `nextval()` sequence lose a row for a device that pulls often?
+- Read [03 §1.1](../../feature-docs/03-sync-uploads-realtime.md#i-revisions). In your own words: why would a `nextval()` sequence lose a row for a device that pulls often?
 
 <details>
 <summary><b>Code</b></summary>
@@ -120,11 +120,11 @@ create table sync_state (
 
 </dd></dl>
 
-## 2. Pull
+## C. Pull
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -147,7 +147,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -303,11 +303,11 @@ export async function pullChanges(
 
 </dd></dl>
 
-## 3. Push
+## D. Push
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -330,7 +330,7 @@ flowchart TB
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -709,11 +709,11 @@ export async function pushMutations(
 
 </dd></dl>
 
-## 4. Routes
+## E. Routes
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -727,7 +727,7 @@ export async function pushMutations(
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -892,7 +892,7 @@ curl -s localhost:3000/sync/pull -H "Authorization: Bearer $TOKEN" -H 'content-t
 
 </dd></dl>
 
-## Tests
+## F. Tests
 
 <dl><dd>
 
@@ -1250,7 +1250,7 @@ npm test
 
 </dd></dl>
 
-## Feature done
+## G. Feature done
 
 <dl><dd>
 

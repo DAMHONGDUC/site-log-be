@@ -10,14 +10,14 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Tasks](#tasks)
-3. [Done](#done)
-4. [Self-check](#self-check)
+1. [Overview](#a-overview)
+2. [Tasks](#b-tasks)
+3. [Done](#c-done)
+4. [Self-check](#d-self-check)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -38,21 +38,21 @@ flowchart LR
 
 </dd></dl>
 
-## Tasks
+## B. Tasks
 
 <dl><dd>
 
 | Task | What | Guide | Hours | Status |
 |---|---|---|---|---|
-| F04.1 | `0002_sync_state.sql` | [F04 §1](F04-sync.md#1-revision-counter) | 0.5 | not start |
-| F04.2 | Pull | [F04 §2](F04-sync.md#2-pull) | 2 | not start |
-| F04.3 | Push (split: SQL builders · upsert/delete · batch + fallback) | [F04 §3](F04-sync.md#3-push) | 3.5 | not start |
-| F04.4 | Routes, curl demo | [F04 §4](F04-sync.md#4-routes) | 1 | not start |
-| F04.5 | Tests | [F04 Tests](F04-sync.md#tests) | 1 | not start |
+| F04.1 | `0002_sync_state.sql` | [F04 §1](F04-sync.md#b-revision-counter) | 0.5 | not start |
+| F04.2 | Pull | [F04 §2](F04-sync.md#c-pull) | 2 | not start |
+| F04.3 | Push (split: SQL builders · upsert/delete · batch + fallback) | [F04 §3](F04-sync.md#d-push) | 3.5 | not start |
+| F04.4 | Routes, curl demo | [F04 §4](F04-sync.md#e-routes) | 1 | not start |
+| F04.5 | Tests | [F04 Tests](F04-sync.md#f-tests) | 1 | not start |
 
 </dd></dl>
 
-## Done
+## C. Done
 
 <dl><dd>
 
@@ -61,7 +61,7 @@ flowchart LR
 
 </dd></dl>
 
-## Self-check
+## D. Self-check
 
 <dl><dd>
 

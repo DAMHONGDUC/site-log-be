@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Run the backend on your Mac and point the SiteLog app at it, on the simulator or a real iPhone, to test a feature end to end before it reaches staging.
-- Works from S1 on; each sprint's scenarios are in [§6](#6-scenarios).
+- Works from S1 on; each sprint's scenarios are in [§6](#f-scenarios).
 
 </dd></dl>
 
@@ -11,18 +11,18 @@
 
 <dl><dd>
 
-1. [What runs where](#1-what-runs-where)
-2. [Start the backend](#2-start-the-backend)
-3. [Point the app at your Mac](#3-point-the-app-at-your-mac)
-4. [Sign in](#4-sign-in)
-5. [Watch what happens](#5-watch-what-happens)
-6. [Scenarios](#6-scenarios)
-7. [Reset](#7-reset)
-8. [Troubleshooting](#8-troubleshooting)
+1. [What runs where](#a-what-runs-where)
+2. [Start the backend](#b-start-the-backend)
+3. [Point the app at your Mac](#c-point-the-app-at-your-mac)
+4. [Sign in](#d-sign-in)
+5. [Watch what happens](#e-watch-what-happens)
+6. [Scenarios](#f-scenarios)
+7. [Reset](#g-reset)
+8. [Troubleshooting](#h-troubleshooting)
 
 </dd></dl>
 
-## 1. What runs where
+## A. What runs where
 
 <dl><dd>
 
@@ -53,7 +53,7 @@ flowchart LR
 
 </dd></dl>
 
-## 2. Start the backend
+## B. Start the backend
 
 <dl><dd>
 
@@ -87,7 +87,7 @@ curl localhost:3000/health
 
 </dd></dl>
 
-## 3. Point the app at your Mac
+## C. Point the app at your Mac
 
 <dl><dd>
 
@@ -106,7 +106,7 @@ curl localhost:3000/health
 
 </dd></dl>
 
-## 4. Sign in
+## D. Sign in
 
 <dl><dd>
 
@@ -121,7 +121,7 @@ TOKEN=$(npm run -s token -- test1@example.com '<password>')
 
 </dd></dl>
 
-## 5. Watch what happens
+## E. Watch what happens
 
 <dl><dd>
 
@@ -138,7 +138,7 @@ TOKEN=$(npm run -s token -- test1@example.com '<password>')
 
 </dd></dl>
 
-## 6. Scenarios
+## F. Scenarios
 
 <dl><dd>
 
@@ -159,7 +159,7 @@ TOKEN=$(npm run -s token -- test1@example.com '<password>')
 
 </dd></dl>
 
-## 7. Reset
+## G. Reset
 
 <dl><dd>
 
@@ -174,7 +174,7 @@ TOKEN=$(npm run -s token -- test1@example.com '<password>')
 
 </dd></dl>
 
-## 8. Troubleshooting
+## H. Troubleshooting
 
 <dl><dd>
 
@@ -187,7 +187,7 @@ TOKEN=$(npm run -s token -- test1@example.com '<password>')
 | PUT to S3 `403 SignatureDoesNotMatch` | The app's `Content-Type` differs from `contentType` it sent to begin | Send the same value |
 | PUT to S3 `403 Request has expired` | URL older than 1 hour, or the simulator clock is wrong | The app refreshes (multipart) or begins again (single) |
 | Backend: `Could not load credentials from any providers` | SSO session expired | `aws sso login --profile sitelog`, restart `npm run dev` |
-| Pull returns nothing after a database reset | Old cursor | Reinstall the app (see [§7](#7-reset)) |
+| Pull returns nothing after a database reset | Old cursor | Reinstall the app (see [§7](#g-reset)) |
 | WebSocket closes `4001` right away | Token expired or another Firebase project | Refresh the token; check the project |
 | Port 3000 in use | Another `npm run dev` | `lsof -i :3000`, stop it |
 

@@ -12,18 +12,18 @@
 
 <dl><dd>
 
-1. [What runs where](#1-what-runs-where)
-2. [Once per Mac](#2-once-per-mac)
-3. [Start the backend](#3-start-the-backend)
-4. [Point the apps at your Mac](#4-point-the-apps-at-your-mac)
-5. [Check it works](#5-check-it-works)
-6. [Memory while building Android](#6-memory-while-building-android)
-7. [Reset](#7-reset)
-8. [Troubleshooting](#8-troubleshooting)
+1. [What runs where](#a-what-runs-where)
+2. [Once per Mac](#b-once-per-mac)
+3. [Start the backend](#c-start-the-backend)
+4. [Point the apps at your Mac](#d-point-the-apps-at-your-mac)
+5. [Check it works](#e-check-it-works)
+6. [Memory while building Android](#f-memory-while-building-android)
+7. [Reset](#g-reset)
+8. [Troubleshooting](#h-troubleshooting)
 
 </dd></dl>
 
-## 1. What runs where
+## A. What runs where
 
 <dl><dd>
 
@@ -40,7 +40,7 @@
 
 </dd></dl>
 
-## 2. Once per Mac
+## B. Once per Mac
 
 <dl><dd>
 
@@ -56,7 +56,7 @@
 
 </dd></dl>
 
-## 3. Start the backend
+## C. Start the backend
 
 <dl><dd>
 
@@ -115,7 +115,7 @@ npm run seed:admin -- <email> <firebase-uid>
 
 </dd></dl>
 
-## 4. Point the apps at your Mac
+## D. Point the apps at your Mac
 
 <dl><dd>
 
@@ -137,7 +137,7 @@ adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000
 
 </dd></dl>
 
-## 5. Check it works
+## E. Check it works
 
 <dl><dd>
 
@@ -152,7 +152,7 @@ adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000
 
 </dd></dl>
 
-## 6. Memory while building Android
+## F. Memory while building Android
 
 <dl><dd>
 
@@ -167,7 +167,7 @@ adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000
 
 </dd></dl>
 
-## 7. Reset
+## G. Reset
 
 <dl><dd>
 
@@ -179,7 +179,7 @@ adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000
 
 </dd></dl>
 
-## 8. Troubleshooting
+## H. Troubleshooting
 
 <dl><dd>
 

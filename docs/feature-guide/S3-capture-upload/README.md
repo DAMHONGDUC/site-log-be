@@ -10,14 +10,14 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Tasks](#tasks)
-3. [Done](#done)
-4. [Self-check](#self-check)
+1. [Overview](#a-overview)
+2. [Tasks](#b-tasks)
+3. [Done](#c-done)
+4. [Self-check](#d-self-check)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -40,21 +40,21 @@ flowchart LR
 
 </dd></dl>
 
-## Tasks
+## B. Tasks
 
 <dl><dd>
 
 | Task | What | Guide | Hours | Status |
 |---|---|---|---|---|
 | F05.1 | `0003_captures.sql`, registry, tests | [F05](F05-captures.md) | 2 | not start |
-| F06.1 | `0004_uploads.sql`, keys, codes | [F06 §1–2](F06-upload.md#1-uploads-table) | 2 | not start |
-| F06.2 | Signing in `storage.ts` | [F06 §3](F06-upload.md#3-signing) | 1 | not start |
-| F06.3 | Begin, complete, abort (split: begin · complete · abort) | [F06 §4](F06-upload.md#4-begin-complete-abort) | 3 | not start |
-| F06.4 | Media URLs, real-file demo, tests | [F06 §5–6](F06-upload.md#5-media-urls) | 2 | not start |
+| F06.1 | `0004_uploads.sql`, keys, codes | [F06 §1–2](F06-upload.md#b-uploads-table) | 2 | not start |
+| F06.2 | Signing in `storage.ts` | [F06 §3](F06-upload.md#d-signing) | 1 | not start |
+| F06.3 | Begin, complete, abort (split: begin · complete · abort) | [F06 §4](F06-upload.md#e-begin-complete-abort) | 3 | not start |
+| F06.4 | Media URLs, real-file demo, tests | [F06 §5–6](F06-upload.md#f-media-urls) | 2 | not start |
 
 </dd></dl>
 
-## Done
+## C. Done
 
 <dl><dd>
 
@@ -63,7 +63,7 @@ flowchart LR
 
 </dd></dl>
 
-## Self-check
+## D. Self-check
 
 <dl><dd>
 

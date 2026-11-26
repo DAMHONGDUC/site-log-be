@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S3](README.md) · 8h · the app uploads a file straight to S3 with a presigned URL; `complete` confirms it and issues a verification code — any number of times, same answer.
-- iOS side: [F06 Upload](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S3-capture-upload/F06-upload.md). Contract: [01-api §7–8](../../feature-docs/01-api.md#7-uploads). Inside: [03 §2](../../feature-docs/03-sync-uploads-realtime.md#2-uploads).
+- iOS side: [F06 Upload](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S3-capture-upload/F06-upload.md). Contract: [01-api §7–8](../../feature-docs/01-api.md#g-uploads). Inside: [03 §2](../../feature-docs/03-sync-uploads-realtime.md#b-uploads).
 
 </dd></dl>
 
@@ -11,19 +11,19 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Uploads table](#1-uploads-table)
-3. [2. Keys and codes](#2-keys-and-codes)
-4. [3. Signing](#3-signing)
-5. [4. Begin, complete, abort](#4-begin-complete-abort)
-6. [5. Media URLs](#5-media-urls)
-7. [6. Try it with a real file](#6-try-it-with-a-real-file)
-8. [Tests](#tests)
-9. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [1. Uploads table](#b-uploads-table)
+3. [2. Keys and codes](#c-keys-and-codes)
+4. [3. Signing](#d-signing)
+5. [4. Begin, complete, abort](#e-begin-complete-abort)
+6. [5. Media URLs](#f-media-urls)
+7. [6. Try it with a real file](#g-try-it-with-a-real-file)
+8. [Tests](#h-tests)
+9. [Feature done](#i-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -32,13 +32,13 @@
 
 | Step | Hours | Files |
 |---|---|---|
-| [1](#1-uploads-table) | 1 | `migrations/0004_uploads.sql`, `src/modules/account/account-routes.ts` |
-| [2](#2-keys-and-codes) | 1 | `src/modules/uploads/keys/object-keys.ts`, `src/modules/uploads/verify/verification-code.ts` |
-| [3](#3-signing) | 1 | `src/integrations/storage.ts` |
-| [4](#4-begin-complete-abort) | 3 | `src/modules/realtime/events.ts`, `src/modules/uploads/transfer/uploads-routes.ts`, `src/app.ts` |
-| [5](#5-media-urls) | 0.5 | `src/modules/uploads/media/media-routes.ts` |
-| [6](#6-try-it-with-a-real-file) | 0.5 | — |
-| [Tests](#tests) | 1 | `test/upload-helpers.ts`, `test/uploads.test.ts` |
+| [1](#b-uploads-table) | 1 | `migrations/0004_uploads.sql`, `src/modules/account/account-routes.ts` |
+| [2](#c-keys-and-codes) | 1 | `src/modules/uploads/keys/object-keys.ts`, `src/modules/uploads/verify/verification-code.ts` |
+| [3](#d-signing) | 1 | `src/integrations/storage.ts` |
+| [4](#e-begin-complete-abort) | 3 | `src/modules/realtime/events.ts`, `src/modules/uploads/transfer/uploads-routes.ts`, `src/app.ts` |
+| [5](#f-media-urls) | 0.5 | `src/modules/uploads/media/media-routes.ts` |
+| [6](#g-try-it-with-a-real-file) | 0.5 | — |
+| [Tests](#h-tests) | 1 | `test/upload-helpers.ts`, `test/uploads.test.ts` |
 
 ```mermaid
 sequenceDiagram
@@ -63,11 +63,11 @@ npm install @aws-sdk/s3-request-presigner @fastify/rate-limit
 
 </dd></dl>
 
-## 1. Uploads table
+## B. Uploads table
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -81,7 +81,7 @@ npm install @aws-sdk/s3-request-presigner @fastify/rate-limit
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -153,11 +153,11 @@ create index uploads_abandoned on uploads (created_at) where state = 'created';
 
 </dd></dl>
 
-## 2. Keys and codes
+## C. Keys and codes
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -171,7 +171,7 @@ create index uploads_abandoned on uploads (created_at) where state = 'created';
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -293,11 +293,11 @@ export function newVerificationCode(length: number = 10): string {
 
 </dd></dl>
 
-## 3. Signing
+## D. Signing
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -310,7 +310,7 @@ export function newVerificationCode(length: number = 10): string {
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -564,16 +564,16 @@ export class Storage {
 
 </dd></dl>
 
-## 4. Begin, complete, abort
+## E. Begin, complete, abort
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the three upload endpoints.
-- **Check:** [step 6](#6-try-it-with-a-real-file).
+- **Check:** [step 6](#g-try-it-with-a-real-file).
 
 | Action | File | Holds |
 |---|---|---|
@@ -592,7 +592,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -1014,7 +1014,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
 
 </dd></dl>
 
-## 5. Media URLs
+## F. Media URLs
 
 <dl><dd>
 
@@ -1073,7 +1073,7 @@ export function mediaRoutes(
 
 </dd></dl>
 
-## 6. Try it with a real file
+## G. Try it with a real file
 
 <dl><dd>
 
@@ -1113,7 +1113,7 @@ curl -s -X POST localhost:3000/uploads/$(echo $BEGIN | jq -r .uploadId)/complete
 
 </dd></dl>
 
-## Tests
+## H. Tests
 
 <dl><dd>
 
@@ -1341,7 +1341,7 @@ npm test
 
 </dd></dl>
 
-## Feature done
+## I. Feature done
 
 <dl><dd>
 

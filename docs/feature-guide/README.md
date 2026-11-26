@@ -12,15 +12,15 @@
 
 <dl><dd>
 
-1. [Sprint board](#sprint-board)
-2. [How a backend feature runs](#how-a-backend-feature-runs)
-3. [How to use a guide](#how-to-use-a-guide)
-4. [Rules](#rules)
-5. [Tested versions](#tested-versions)
+1. [Sprint board](#a-sprint-board)
+2. [How a backend feature runs](#b-how-a-backend-feature-runs)
+3. [How to use a guide](#c-how-to-use-a-guide)
+4. [Rules](#d-rules)
+5. [Tested versions](#e-tested-versions)
 
 </dd></dl>
 
-## Sprint board
+## A. Sprint board
 
 <dl><dd>
 
@@ -55,13 +55,13 @@ flowchart LR
 | [S9](S9-release/README.md) | [F18 Production](S9-release/F18-production.md) | 6 | Production live, alarms, backups tested |
 | [S10](S10-team-roles/README.md) | [F19 Team and roles](S10-team-roles/F19-team-roles.md) | 26 | Shared projects, roles, invites, activity, push kinds |
 
-- The repository now splits each guide's code into layers (routes → services → repositories, constants in `src/constants`): see [README → Code structure](../../README.md#code-structure). The guides keep the first, single-file form for learning.
+- The repository now splits each guide's code into layers (routes → services → repositories, constants in `src/constants`): see [README → Code structure](../../README.md#f-code-structure). The guides keep the first, single-file form for learning.
 - Hours come from the sprint plan. A first AWS setup (F00c) often takes longer: budget a spare evening.
 - Features without backend work: F01 Access, F13 DeviceLink, F14 Diagnostics, F17 Accessibility.
 
 </dd></dl>
 
-## How a backend feature runs
+## B. How a backend feature runs
 
 <dl><dd>
 
@@ -85,7 +85,7 @@ flowchart LR
 
 </dd></dl>
 
-## How to use a guide
+## C. How to use a guide
 
 <dl><dd>
 
@@ -97,7 +97,7 @@ flowchart LR
 
 </dd></dl>
 
-## Rules
+## D. Rules
 
 <dl><dd>
 
@@ -111,7 +111,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tested versions
+## E. Tested versions
 
 <dl><dd>
 

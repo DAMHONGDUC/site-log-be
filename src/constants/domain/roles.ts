@@ -1,6 +1,6 @@
 import { byName } from '../data/by-name.js';
 
-// The four roles and the permission table of 05-team-and-roles §3, as data.
+// The four roles and the permission table of 05-team-and-roles §C, as data.
 
 export const ROLES = ['admin', 'manager', 'inspector', 'viewer'] as const;
 export type Role = (typeof ROLES)[number];

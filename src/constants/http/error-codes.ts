@@ -1,4 +1,4 @@
-// Every `error.code` the API answers with (01-api §2). The apps switch on these strings.
+// Every `error.code` the API answers with (01-api §B). The apps switch on these strings.
 export const ErrorCode = {
   // 400
   invalidBody: 'invalid_body',
@@ -41,7 +41,7 @@ export const ErrorCode = {
 
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
 
-// Sync push rejections (01-api §6.2): `rejected` with one of these reasons.
+// Sync push rejections (01-api §F.II): `rejected` with one of these reasons.
 export const RejectReason = {
   unknownTable: 'unknown_table',
   missingParent: 'missing_parent',

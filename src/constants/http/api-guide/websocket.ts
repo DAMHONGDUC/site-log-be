@@ -1,4 +1,4 @@
-// The /ws protocol (01-api §11). Swagger cannot describe a WebSocket, so the route is hidden
+// The /ws protocol (01-api §K). Swagger cannot describe a WebSocket, so the route is hidden
 // from the spec and documented here instead.
 import { ApiRoutes } from '../api-routes.js';
 import { JOB_FAILURE, WS_MESSAGE } from '../../domain/realtime.js';

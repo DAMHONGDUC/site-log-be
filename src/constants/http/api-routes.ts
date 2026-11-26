@@ -1,4 +1,4 @@
-// Every HTTP and WebSocket path of 01-api §3, in one place. Routes register these templates;
+// Every HTTP and WebSocket path of 01-api §C, in one place. Routes register these templates;
 // tests and scripts build concrete paths with the helpers, never by hand.
 export class ApiRoutes {
   static readonly HEALTH = '/health';

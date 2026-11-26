@@ -1,4 +1,4 @@
-// The error contract (01-api §2): every error code, its status, and what the app does with it.
+// The error contract (01-api §B): every error code, its status, and what the app does with it.
 import { ErrorCode } from '../error-codes.js';
 import { HTTP_STATUS } from '../http-status.js';
 import { md } from './markdown.js';

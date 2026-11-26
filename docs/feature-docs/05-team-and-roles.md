@@ -3,7 +3,7 @@
 <dl><dd>
 
 - SiteLog is one company's internal tool: one company, many members, four roles, and projects shared between the members who work on them.
-- This page is the source for who can see and do what. API shapes: [01-api §13](01-api.md#13-team); tables: [02-database](02-database.md); sync scope: [03-sync-uploads-realtime §1](03-sync-uploads-realtime.md#1-sync).
+- This page is the source for who can see and do what. API shapes: [01-api §13](01-api.md#m-team); tables: [02-database](02-database.md); sync scope: [03-sync-uploads-realtime §1](03-sync-uploads-realtime.md#a-sync).
 
 </dd></dl>
 
@@ -11,19 +11,19 @@
 
 <dl><dd>
 
-1. [Model](#1-model)
-2. [Roles](#2-roles)
-3. [Permissions](#3-permissions)
-4. [Project access](#4-project-access)
-5. [Invitations and sign-in](#5-invitations-and-sign-in)
-6. [Sync with shared projects](#6-sync-with-shared-projects)
-7. [Files](#7-files)
-8. [Removing a member, deleting an account](#8-removing-a-member-deleting-an-account)
-9. [Audit](#9-audit)
+1. [Model](#a-model)
+2. [Roles](#b-roles)
+3. [Permissions](#c-permissions)
+4. [Project access](#d-project-access)
+5. [Invitations and sign-in](#e-invitations-and-sign-in)
+6. [Sync with shared projects](#f-sync-with-shared-projects)
+7. [Files](#g-files)
+8. [Removing a member, deleting an account](#h-removing-a-member-deleting-an-account)
+9. [Audit](#i-audit)
 
 </dd></dl>
 
-## 1. Model
+## A. Model
 
 <dl><dd>
 
@@ -48,7 +48,7 @@ erDiagram
 
 </dd></dl>
 
-## 2. Roles
+## B. Roles
 
 <dl><dd>
 
@@ -63,7 +63,7 @@ erDiagram
 
 </dd></dl>
 
-## 3. Permissions
+## C. Permissions
 
 <dl><dd>
 
@@ -91,7 +91,7 @@ erDiagram
 
 </dd></dl>
 
-## 4. Project access
+## D. Project access
 
 <dl><dd>
 
@@ -104,7 +104,7 @@ erDiagram
 
 </dd></dl>
 
-## 5. Invitations and sign-in
+## E. Invitations and sign-in
 
 <dl><dd>
 
@@ -133,7 +133,7 @@ sequenceDiagram
 
 </dd></dl>
 
-## 6. Sync with shared projects
+## F. Sync with shared projects
 
 <dl><dd>
 
@@ -150,7 +150,7 @@ sequenceDiagram
 
 </dd></dl>
 
-## 7. Files
+## G. Files
 
 <dl><dd>
 
@@ -164,7 +164,7 @@ sequenceDiagram
 
 </dd></dl>
 
-## 8. Removing a member, deleting an account
+## H. Removing a member, deleting an account
 
 <dl><dd>
 
@@ -176,7 +176,7 @@ sequenceDiagram
 
 </dd></dl>
 
-## 9. Audit
+## I. Audit
 
 <dl><dd>
 

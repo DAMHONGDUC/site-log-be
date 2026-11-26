@@ -1,5 +1,5 @@
 import { KEY_KIND, KEY_SHAPE } from '../../../constants/domain/object-keys.js';
-// F19: object keys follow the project, not the person (01-api §7.1).
+// F19: object keys follow the project, not the person (01-api §G.I).
 // Checking the full shape stops a caller from signing URLs for paths like "../".
 
 export type ParsedKey =

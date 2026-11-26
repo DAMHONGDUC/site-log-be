@@ -56,7 +56,7 @@ function checkParts(parts: CompletedPart[], partCount: number): void {
   }
 }
 
-// Presigned uploads (01-api §7): begin, refresh parts, complete, abort.
+// Presigned uploads (01-api §G): begin, refresh parts, complete, abort.
 export class UploadService {
   constructor(
     private readonly db: Database,

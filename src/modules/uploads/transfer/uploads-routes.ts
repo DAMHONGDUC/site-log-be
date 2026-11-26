@@ -4,7 +4,7 @@ import { ApiRoutes } from '../../../constants/http/api-routes.js';
 import { LIMITS, PATTERNS } from '../../../constants/runtime/limits.js';
 import { Schemas, rateLimit } from '../../../core/http/schemas.js';
 
-// Presigned uploads (01-api §7); the rules live in UploadService.
+// Presigned uploads (01-api §G); the rules live in UploadService.
 export const uploadRoutes: FastifyPluginAsync = async (app) => {
   const { deps, guards } = app;
   const typed = app.withTypeProvider<TypeBoxTypeProvider>();

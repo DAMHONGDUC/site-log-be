@@ -31,7 +31,7 @@ function reachOf(role: Role, projectIds: string[]): Reach {
   return ROLES_REACHING_ALL.includes(role) ? REACH_ALL : projectIds;
 }
 
-// Members, roles and project access (05-team-and-roles §2–4, §8). Permission checks are the
+// Members, roles and project access (05-team-and-roles §B–D, §H). Permission checks are the
 // route's job; this service keeps the rules: last Admin, resync, audit, `access` pushes.
 export class TeamService {
   constructor(
@@ -251,7 +251,7 @@ export class TeamService {
     return current;
   }
 
-  // There must always be one Admin (05 §2, §8).
+  // There must always be one Admin (05 §B, §H).
   private async ensureAnotherAdmin(repos: Repositories): Promise<void> {
     if ((await repos.members.countLiveWithRole(ROLE.admin)) <= 1) {
       throw conflict(ErrorCode.lastAdmin, ERROR_TEXT.lastAdmin);

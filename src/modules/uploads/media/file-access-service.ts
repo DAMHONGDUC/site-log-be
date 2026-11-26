@@ -12,7 +12,7 @@ const WRITE_ACTION: Record<ParsedKey['kind'], Action> = {
   branding: ACTION.brandingEdit,
 };
 
-// Who may read (media URLs) or write (begin upload) an object key (05 §7).
+// Who may read (media URLs) or write (begin upload) an object key (05 §G).
 export class FileAccessService {
   constructor(private readonly access: AccessService) {}
 

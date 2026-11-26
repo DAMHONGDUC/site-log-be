@@ -45,9 +45,9 @@ flowchart LR
 
 | Task | What | Guide | Hours | Status |
 |---|---|---|---|---|
-| F07.1 | Multipart calls in `storage.ts` | [F07 §1](F07-multipart.md#b-multipart-calls) | 1.5 | not start |
-| F07.2 | Begin by size, refresh, complete parts, abort | [F07 §2](F07-multipart.md#c-routes) | 3 | not start |
-| F07.3 | Big-file demo, tests | [F07 §3](F07-multipart.md#d-try-it-with-a-big-file) | 1.5 | not start |
+| F07.1 | Multipart calls in `storage.ts` | [F07 §B](F07-multipart.md#b-multipart-calls) | 1.5 | not start |
+| F07.2 | Begin by size, refresh, complete parts, abort | [F07 §C](F07-multipart.md#c-routes) | 3 | not start |
+| F07.3 | Big-file demo, tests | [F07 §D](F07-multipart.md#d-try-it-with-a-big-file) | 1.5 | not start |
 
 </dd></dl>
 

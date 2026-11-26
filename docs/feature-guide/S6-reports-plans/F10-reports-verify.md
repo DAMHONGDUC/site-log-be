@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S6](README.md) · 4h · report branding syncs (one row per user); anyone holding a PDF can check a printed code at `GET /verify/:code`.
-- iOS side: [F10 Reports](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S6-reports-plans/F10-reports.md). Contract: [01-api §9](../../feature-docs/01-api.md#i-verify).
+- iOS side: [F10 Reports](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S6-reports-plans/F10-reports.md). Contract: [01-api §I](../../feature-docs/01-api.md#i-verify).
 
 </dd></dl>
 

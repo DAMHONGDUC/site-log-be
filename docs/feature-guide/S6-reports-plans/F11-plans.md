@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S6](README.md) · 2h · plan sheets sync; issues can pin to them; plan files upload under `…/plans/`.
-- iOS side: [F11 Plans](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S6-reports-plans/F11-plans.md). Contract: [01-api §6.3, §7.1](../../feature-docs/01-api.md#i-keys).
+- iOS side: [F11 Plans](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S6-reports-plans/F11-plans.md). Contract: [01-api §F.III, §G.I](../../feature-docs/01-api.md#i-keys).
 
 </dd></dl>
 

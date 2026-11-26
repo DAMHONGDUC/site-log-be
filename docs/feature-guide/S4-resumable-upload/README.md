@@ -10,14 +10,14 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Tasks](#tasks)
-3. [Done](#done)
-4. [Self-check](#self-check)
+1. [Overview](#a-overview)
+2. [Tasks](#b-tasks)
+3. [Done](#c-done)
+4. [Self-check](#d-self-check)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -39,19 +39,19 @@ flowchart LR
 
 </dd></dl>
 
-## Tasks
+## B. Tasks
 
 <dl><dd>
 
 | Task | What | Guide | Hours | Status |
 |---|---|---|---|---|
-| F07.1 | Multipart calls in `storage.ts` | [F07 §1](F07-multipart.md#1-multipart-calls) | 1.5 | not start |
-| F07.2 | Begin by size, refresh, complete parts, abort | [F07 §2](F07-multipart.md#2-routes) | 3 | not start |
-| F07.3 | Big-file demo, tests | [F07 §3](F07-multipart.md#3-try-it-with-a-big-file) | 1.5 | not start |
+| F07.1 | Multipart calls in `storage.ts` | [F07 §1](F07-multipart.md#b-multipart-calls) | 1.5 | not start |
+| F07.2 | Begin by size, refresh, complete parts, abort | [F07 §2](F07-multipart.md#c-routes) | 3 | not start |
+| F07.3 | Big-file demo, tests | [F07 §3](F07-multipart.md#d-try-it-with-a-big-file) | 1.5 | not start |
 
 </dd></dl>
 
-## Done
+## C. Done
 
 <dl><dd>
 
@@ -61,7 +61,7 @@ flowchart LR
 
 </dd></dl>
 
-## Self-check
+## D. Self-check
 
 <dl><dd>
 

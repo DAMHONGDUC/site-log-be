@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S4](README.md) · 6h · files from 5 MiB upload in 8 MiB parts; expired part URLs are refreshed; an abort frees every part.
-- iOS side: [F07 Resumable upload](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S4-resumable-upload/F07-resumable-upload.md). Contract: [01-api §7.2–7.5](../../feature-docs/01-api.md#72-begin). Flow: [03 §2](../../feature-docs/03-sync-uploads-realtime.md#2-uploads).
+- iOS side: [F07 Resumable upload](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S4-resumable-upload/F07-resumable-upload.md). Contract: [01-api §7.2–7.5](../../feature-docs/01-api.md#ii-begin). Flow: [03 §2](../../feature-docs/03-sync-uploads-realtime.md#b-uploads).
 
 </dd></dl>
 
@@ -11,16 +11,16 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Multipart calls](#1-multipart-calls)
-3. [2. Routes](#2-routes)
-4. [3. Try it with a big file](#3-try-it-with-a-big-file)
-5. [Tests](#tests)
-6. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [1. Multipart calls](#b-multipart-calls)
+3. [2. Routes](#c-routes)
+4. [3. Try it with a big file](#d-try-it-with-a-big-file)
+5. [Tests](#e-tests)
+6. [Feature done](#f-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -29,10 +29,10 @@
 
 | Step | Hours | Files |
 |---|---|---|
-| [1](#1-multipart-calls) | 1.5 | `src/integrations/storage.ts` |
-| [2](#2-routes) | 3 | `src/modules/uploads/transfer/uploads-routes.ts` |
-| [3](#3-try-it-with-a-big-file) | 0.5 | — |
-| [Tests](#tests) | 1 | `test/multipart.test.ts` |
+| [1](#b-multipart-calls) | 1.5 | `src/integrations/storage.ts` |
+| [2](#c-routes) | 3 | `src/modules/uploads/transfer/uploads-routes.ts` |
+| [3](#d-try-it-with-a-big-file) | 0.5 | — |
+| [Tests](#e-tests) | 1 | `test/multipart.test.ts` |
 
 ```mermaid
 flowchart LR
@@ -46,7 +46,7 @@ flowchart LR
 
 </dd></dl>
 
-## 1. Multipart calls
+## B. Multipart calls
 
 <dl><dd>
 
@@ -338,11 +338,11 @@ export class Storage {
 
 </dd></dl>
 
-## 2. Routes
+## C. Routes
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -352,7 +352,7 @@ export class Storage {
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -911,7 +911,7 @@ export function uploadRoutes(
 
 </dd></dl>
 
-## 3. Try it with a big file
+## D. Try it with a big file
 
 <dl><dd>
 
@@ -945,7 +945,7 @@ curl -s -X POST localhost:3000/uploads/$(echo $BEGIN | jq -r .uploadId)/complete
 
 </dd></dl>
 
-## Tests
+## E. Tests
 
 <dl><dd>
 
@@ -1088,7 +1088,7 @@ npm test
 
 </dd></dl>
 
-## Feature done
+## F. Feature done
 
 <dl><dd>
 

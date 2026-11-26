@@ -55,18 +55,18 @@ flowchart LR
 
 | Task | What | Guide | Hours | Status |
 |---|---|---|---|---|
-| F00a.1 | Node, Docker, AWS CLI, Session Manager plugin | [F00a §1](F00a-setup.md#b-tools-on-the-mac) | 0.5 | not start |
-| F00a.2 | AWS account, budget, Identity Center, `aws configure sso` | [F00a §2](F00a-setup.md#c-aws-account-and-login) | 1 | not start |
-| F00a.3 | Firebase `sitelog-dev`, key, domain | [F00a §3–4](F00a-setup.md#d-firebase-project) | 0.5 | not start |
-| F00b.1 | Project files, local Postgres | [F00b §1–2](F00b-api-skeleton.md#c-project-files) | 1 | not start |
-| F00b.2 | Config, logger, database | [F00b §3](F00b-api-skeleton.md#e-config-logger-database) | 1 | not start |
-| F00b.3 | Error contract, app, health, main | [F00b §4](F00b-api-skeleton.md#f-error-contract-app-health) | 1 | not start |
-| F00b.4 | Migration runner, tests | [F00b §5–6](F00b-api-skeleton.md#g-migration-runner) | 1.5 | not start |
-| F00b.5 | Docker image, CI | [F00b §7–8](F00b-api-skeleton.md#i-docker-image) | 0.5 | not start |
-| F00c.1 | CDK project, dev bucket, shared stack | [F00c §1–2](F00c-aws-staging.md#c-cdk-project) | 1 | not start |
-| F00c.2 | Staging stack | [F00c §3](F00c-aws-staging.md#e-staging-stack) | 1 | not start |
-| F00c.3 | Server files, DNS, secrets | [F00c §4–5](F00c-aws-staging.md#f-server-files) | 1 | not start |
-| F00c.4 | Deploy workflow, first deploy | [F00c §6](F00c-aws-staging.md#h-deploy-workflow) | 1 | not start |
+| F00a.1 | Node, Docker, AWS CLI, Session Manager plugin | [F00a §B](F00a-setup.md#b-tools-on-the-mac) | 0.5 | not start |
+| F00a.2 | AWS account, budget, Identity Center, `aws configure sso` | [F00a §C](F00a-setup.md#c-aws-account-and-login) | 1 | not start |
+| F00a.3 | Firebase `sitelog-dev`, key, domain | [F00a §D–E](F00a-setup.md#d-firebase-project) | 0.5 | not start |
+| F00b.1 | Project files, local Postgres | [F00b §C–D](F00b-api-skeleton.md#c-project-files) | 1 | not start |
+| F00b.2 | Config, logger, database | [F00b §E](F00b-api-skeleton.md#e-config-logger-database) | 1 | not start |
+| F00b.3 | Error contract, app, health, main | [F00b §F](F00b-api-skeleton.md#f-error-contract-app-health) | 1 | not start |
+| F00b.4 | Migration runner, tests | [F00b §G–H](F00b-api-skeleton.md#g-migration-runner) | 1.5 | not start |
+| F00b.5 | Docker image, CI | [F00b §I–J](F00b-api-skeleton.md#i-docker-image) | 0.5 | not start |
+| F00c.1 | CDK project, dev bucket, shared stack | [F00c §C–D](F00c-aws-staging.md#c-cdk-project) | 1 | not start |
+| F00c.2 | Staging stack | [F00c §E](F00c-aws-staging.md#e-staging-stack) | 1 | not start |
+| F00c.3 | Server files, DNS, secrets | [F00c §F–G](F00c-aws-staging.md#f-server-files) | 1 | not start |
+| F00c.4 | Deploy workflow, first deploy | [F00c §H](F00c-aws-staging.md#h-deploy-workflow) | 1 | not start |
 
 </dd></dl>
 
@@ -85,7 +85,7 @@ flowchart LR
 
 <dl><dd>
 
-- Why does the server answer `401`, never `403`, for a bad token? (Read [01-api §2](../../feature-docs/01-api.md#b-error-contract).)
+- Why does the server answer `401`, never `403`, for a bad token? (Read [01-api §B](../../feature-docs/01-api.md#b-error-contract).)
 - Where does the database password live, and who can read it?
 - A deploy fails halfway, after migrations ran. What runs now: the old code or the new one, and against which schema?
 

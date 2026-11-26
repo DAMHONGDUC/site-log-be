@@ -31,7 +31,7 @@
 
 - **Goal:** the ground every feature builds on: settings, database, error contract, migrations, tests, image, CI.
 - **Demo:** `curl localhost:3000/health` → `{"status":"ok"}`; `npm test` green; a PR runs CI.
-- **Specs:** [00-overview](../../feature-docs/00-overview.md) (stack, conventions), [01-api §2](../../feature-docs/01-api.md#b-error-contract) (error contract).
+- **Specs:** [00-overview](../../feature-docs/00-overview.md) (stack, conventions), [01-api §B](../../feature-docs/01-api.md#b-error-contract) (error contract).
 - **How to use:** per file, answer **Think**, write it, open **Hint 1 → 3** only when stuck, compare with **Code**, then do **Try**.
 - **File tags:** <b class="tag-new">New</b> create · <b class="tag-edit">Edit</b> change the part shown · <b class="tag-replace">Replace</b> overwrite · <b class="tag-check">Check</b> already there, compare only.
 

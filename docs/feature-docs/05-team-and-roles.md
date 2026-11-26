@@ -3,7 +3,7 @@
 <dl><dd>
 
 - SiteLog is one company's internal tool: one company, many members, four roles, and projects shared between the members who work on them.
-- This page is the source for who can see and do what. API shapes: [01-api §13](01-api.md#m-team); tables: [02-database](02-database.md); sync scope: [03-sync-uploads-realtime §1](03-sync-uploads-realtime.md#a-sync).
+- This page is the source for who can see and do what. API shapes: [01-api §M](01-api.md#m-team); tables: [02-database](02-database.md); sync scope: [03-sync-uploads-realtime §A](03-sync-uploads-realtime.md#a-sync).
 
 </dd></dl>
 
@@ -142,7 +142,7 @@ sequenceDiagram
 | A rev counter per user | One company counter (`sync_counter`, one row); every write still takes the next rev under a row lock |
 | Pull: rows with `uid = me` | Pull: rows with `project_id in reachable(me)` and `rev > since` |
 | Rows point only at the same user's rows | Rows point only at rows of the same project |
-| Push: any row of mine | Push: each mutation is checked against §3; a refused one is `rejected` with reason `forbidden:<action>` |
+| Push: any row of mine | Push: each mutation is checked against §C; a refused one is `rejected` with reason `forbidden:<action>` |
 
 - Phrases stay personal: `phrases` keep `uid` and sync only to their owner.
 - Report branding becomes company-wide: one row, edited by Admins and Managers.
@@ -160,7 +160,7 @@ sequenceDiagram
 | Plan sheet | `projects/{projectId}/plans/{sheetId}.{ext}` |
 | Branding logo | `company/branding/{logoId}.{png·jpg}` |
 
-- Begin upload: the caller must be allowed to write that project (§3). Media URLs: the caller must reach the project. Otherwise `403 forbidden`.
+- Begin upload: the caller must be allowed to write that project (§C). Media URLs: the caller must reach the project. Otherwise `403 forbidden`.
 
 </dd></dl>
 

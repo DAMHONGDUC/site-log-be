@@ -252,7 +252,7 @@ new EnvStack(app, 'SiteLog-Staging', { env, envName: 'staging', settings: stagin
 
 <b>Think</b>
 
-- Why `BLOCK_ALL` public access when the app must read photos? (How does the app read them? See [01-api §8](../../feature-docs/01-api.md#h-media-urls).)
+- Why `BLOCK_ALL` public access when the app must read photos? (How does the app read them? See [01-api §H](../../feature-docs/01-api.md#h-media-urls).)
 
 <details open>
 <summary><b>Hint 2 · APIs</b></summary>

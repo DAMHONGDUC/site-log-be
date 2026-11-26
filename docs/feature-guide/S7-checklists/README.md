@@ -10,14 +10,14 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Tasks](#tasks)
-3. [Done](#done)
-4. [Self-check](#self-check)
+1. [Overview](#a-overview)
+2. [Tasks](#b-tasks)
+3. [Done](#c-done)
+4. [Self-check](#d-self-check)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -37,7 +37,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tasks
+## B. Tasks
 
 <dl><dd>
 
@@ -47,7 +47,7 @@ flowchart LR
 
 </dd></dl>
 
-## Done
+## C. Done
 
 <dl><dd>
 
@@ -56,7 +56,7 @@ flowchart LR
 
 </dd></dl>
 
-## Self-check
+## D. Self-check
 
 <dl><dd>
 

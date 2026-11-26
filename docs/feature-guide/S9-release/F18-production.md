@@ -11,18 +11,18 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Tombstone purge](#1-tombstone-purge)
-3. [2. Alarms and uptime](#2-alarms-and-uptime)
-4. [3. Production stack](#3-production-stack)
-5. [4. Release workflow](#4-release-workflow)
-6. [5. Restore test](#5-restore-test)
-7. [6. Before App Store review](#6-before-app-store-review)
-8. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [1. Tombstone purge](#b-tombstone-purge)
+3. [2. Alarms and uptime](#c-alarms-and-uptime)
+4. [3. Production stack](#d-production-stack)
+5. [4. Release workflow](#e-release-workflow)
+6. [5. Restore test](#f-restore-test)
+7. [6. Before App Store review](#g-before-app-store-review)
+8. [Feature done](#h-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -31,12 +31,12 @@
 
 | Step | Hours | Files / place |
 |---|---|---|
-| [1](#1-tombstone-purge) | 1 | `src/workers/purge.ts`, `src/worker.ts`, `test/purge.test.ts` |
-| [2](#2-alarms-and-uptime) | 1.5 | `infra/lib/env-stack.ts`, `infra/lib/uptime-stack.ts`, `infra/bin/sitelog.ts` |
-| [3](#3-production-stack) | 1.5 | `cdk.json`, Firebase `sitelog-prod`, SSM, DNS |
-| [4](#4-release-workflow) | 0.5 | `.github/workflows/deploy.yml`, GitHub environment `production` |
-| [5](#5-restore-test) | 1 | RDS point-in-time restore |
-| [6](#6-before-app-store-review) | 0.5 | Checklist |
+| [1](#b-tombstone-purge) | 1 | `src/workers/purge.ts`, `src/worker.ts`, `test/purge.test.ts` |
+| [2](#c-alarms-and-uptime) | 1.5 | `infra/lib/env-stack.ts`, `infra/lib/uptime-stack.ts`, `infra/bin/sitelog.ts` |
+| [3](#d-production-stack) | 1.5 | `cdk.json`, Firebase `sitelog-prod`, SSM, DNS |
+| [4](#e-release-workflow) | 0.5 | `.github/workflows/deploy.yml`, GitHub environment `production` |
+| [5](#f-restore-test) | 1 | RDS point-in-time restore |
+| [6](#g-before-app-store-review) | 0.5 | Checklist |
 
 ```mermaid
 flowchart LR
@@ -50,11 +50,11 @@ flowchart LR
 
 </dd></dl>
 
-## 1. Tombstone purge
+## B. Tombstone purge
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -66,7 +66,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -299,11 +299,11 @@ npm test
 
 </dd></dl>
 
-## 2. Alarms and uptime
+## C. Alarms and uptime
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -316,7 +316,7 @@ npm test
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -809,13 +809,13 @@ cd infra && npx cdk deploy SiteLog-Staging
 
 </dd></dl>
 
-## 3. Production stack
+## D. Production stack
 
 <dl><dd>
 
 | # | Do | Command / place |
 |---|---|---|
-| 1 | Firebase project `sitelog-prod` (F00a §3 again); the iOS Release build uses its `GoogleService-Info.plist`; upload the APNs key under Cloud Messaging ([F16 §1](../S8-realtime-push/F16-push.md#1-firebase-setup)) | console.firebase.google.com |
+| 1 | Firebase project `sitelog-prod` (F00a §3 again); the iOS Release build uses its `GoogleService-Info.plist`; upload the APNs key under Cloud Messaging ([F16 §1](../S8-realtime-push/F16-push.md#b-firebase-setup)) | console.firebase.google.com |
 | 2 | Deploy the stacks (~15 min) | `npx cdk deploy SiteLog-Prod SiteLog-Prod-Uptime` |
 | 3 | DNS `A` record `api` → `SiteLog-Prod.PublicIpAddress` | registrar |
 | 4 | Secrets | the `put-parameter` commands of F00c §5, with `/sitelog/prod/` and the **prod** Firebase key |
@@ -829,11 +829,11 @@ aws ssm put-parameter --name /sitelog/prod/FIREBASE_SERVICE_ACCOUNT_BASE64 --typ
 
 </dd></dl>
 
-## 4. Release workflow
+## E. Release workflow
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -844,7 +844,7 @@ aws ssm put-parameter --name /sitelog/prod/FIREBASE_SERVICE_ACCOUNT_BASE64 --typ
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -968,7 +968,7 @@ git tag v1.0.0 && git push origin v1.0.0
 
 </dd></dl>
 
-## 5. Restore test
+## F. Restore test
 
 <dl><dd>
 
@@ -1000,7 +1000,7 @@ aws rds delete-db-instance --db-instance-identifier sitelog-restore-test --skip-
 
 </dd></dl>
 
-## 6. Before App Store review
+## G. Before App Store review
 
 <dl><dd>
 
@@ -1015,7 +1015,7 @@ aws rds delete-db-instance --db-instance-identifier sitelog-restore-test --skip-
 
 </dd></dl>
 
-## Feature done
+## H. Feature done
 
 <dl><dd>
 

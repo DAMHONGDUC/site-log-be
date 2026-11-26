@@ -7,7 +7,7 @@ import { DEVICE_PLATFORMS } from '../../constants/data/enums.js';
 import { LOG } from '../../constants/messages/log.js';
 
 // The app registers its FCM token after sign-in (with the push kinds it wants) and removes it on
-// sign-out (01-api §10).
+// sign-out (01-api §J).
 export const deviceRoutes: FastifyPluginAsync = async (app) => {
   const { deps, guards } = app;
   const typed = app.withTypeProvider<TypeBoxTypeProvider>();

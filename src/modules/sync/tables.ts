@@ -25,7 +25,7 @@ export interface SyncTable {
   parent: { table: string; column: string } | null;
   // project_id may be null: a row for every project (built-in checklist templates).
   projectOptional: boolean;
-  // The permission an upsert and a delete need (05-team-and-roles §3).
+  // The permission an upsert and a delete need (05-team-and-roles §C).
   writeAction: Action;
   deleteAction: Action;
 }

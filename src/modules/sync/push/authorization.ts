@@ -34,7 +34,7 @@ function actionFor(table: SyncTable, mutation: Mutation, isNew: boolean): Action
   return table.writeAction;
 }
 
-// null = allowed; otherwise the rejection reason (05 §3, enforced row by row).
+// null = allowed; otherwise the rejection reason (05 §C, enforced row by row).
 export async function permissionProblem(
   client: pg.PoolClient,
   batch: Batch,

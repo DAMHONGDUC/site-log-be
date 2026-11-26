@@ -9,7 +9,7 @@ import { MEMBER_LOOKUP } from '../../constants/domain/team.js';
 import { ERROR_TEXT } from '../../constants/messages/error-text.js';
 import { MEMBER_EVENT_TYPE } from '../../constants/data/enums.js';
 
-// Leaving the company (05 §8): the caller's unfinished uploads, phrases, devices and Firebase
+// Leaving the company (05 §H): the caller's unfinished uploads, phrases, devices and Firebase
 // user go; photos, issues and reports stay with the company. A repeat returns zeros.
 export class AccountService {
   constructor(

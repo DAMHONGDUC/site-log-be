@@ -5,7 +5,7 @@ import type { Repositories } from '../../../data/repositories.js';
 import { MEMBER_LOOKUP, REACH_ALL } from '../../../constants/domain/team.js';
 
 // The one place that decides who is a member and which projects they reach. Every route, the
-// sync pull and push, the upload signer, the WebSocket and push ask it (05 §4).
+// sync pull and push, the upload signer, the WebSocket and push ask it (05 §D).
 export class AccessService {
   constructor(private readonly db: Database) {}
 

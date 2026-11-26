@@ -1,4 +1,4 @@
-// Issue values as the apps send them (01-api §6.3) and their words in a push.
+// Issue values as the apps send them (01-api §F.III) and their words in a push.
 
 export const SEVERITY_LABEL: Record<string, string> = {
   critical: 'Critical',

@@ -1,6 +1,6 @@
 import { byName } from './by-name.js';
 
-// Values of the sync protocol (02-sync, 01-api §6) and the columns every synced row carries.
+// Values of the sync protocol (02-sync, 01-api §F) and the columns every synced row carries.
 
 export const MUTATION_OPS = ['upsert', 'delete'] as const;
 export const MUTATION_OP = byName(MUTATION_OPS);

@@ -1,6 +1,6 @@
 import { byName } from '../data/by-name.js';
 
-// The /ws protocol (01-api §11) and the Postgres channel the realtime hub listens on.
+// The /ws protocol (01-api §K) and the Postgres channel the realtime hub listens on.
 
 export const WS_MESSAGE = {
   auth: 'auth',

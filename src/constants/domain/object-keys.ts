@@ -1,4 +1,4 @@
-// F19 object keys (01-api §7.1): they follow the project, not the person.
+// F19 object keys (01-api §G.I): they follow the project, not the person.
 
 // Top folders; a key outside them is a pre-F19 key.
 export const KEY_ROOT = {

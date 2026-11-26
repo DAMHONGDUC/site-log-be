@@ -1,6 +1,6 @@
 import { byName } from '../data/by-name.js';
 
-// Push kinds (01-api §10) and the deep links a push opens.
+// Push kinds (01-api §J) and the deep links a push opens.
 
 export const PUSH_KINDS = [
   'uploadsVerified',

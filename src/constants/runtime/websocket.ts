@@ -1,4 +1,4 @@
-// Close codes the apps understand on /ws (01-api §11).
+// Close codes the apps understand on /ws (01-api §K).
 export const WS_CLOSE = {
   authTimeout: 4000,
   // expired or invalid: refresh the token and reconnect

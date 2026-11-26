@@ -56,7 +56,7 @@ export const invitations = pgTable(TABLE.invitations, {
   cancelledAt: timestamptz(),
 });
 
-// Append-only audit (05 §9).
+// Append-only audit (05 §I).
 export const memberEvents = pgTable(TABLE.memberEvents, {
   id: bigserial({ mode: 'number' }).primaryKey(),
   at: timestamptz().notNull().defaultNow(),

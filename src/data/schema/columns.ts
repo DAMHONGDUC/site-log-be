@@ -18,7 +18,7 @@ export function revColumn() {
   return bigint({ mode: 'number' });
 }
 
-// What every synced row carries (02-sync §2) besides its owner column.
+// What every synced row carries (02-database §B) besides its owner column.
 export function syncedColumns() {
   return {
     id: uuid().primaryKey(),

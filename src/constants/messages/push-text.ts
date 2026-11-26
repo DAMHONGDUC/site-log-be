@@ -1,4 +1,4 @@
-// The words of every push (01-api §10). Labels and fallbacks live in domain/push and domain/issues.
+// The words of every push (01-api §J). Labels and fallbacks live in domain/push and domain/issues.
 export const PUSH_TEXT = {
   uploadsVerified: {
     title: 'Walkthrough is safe',

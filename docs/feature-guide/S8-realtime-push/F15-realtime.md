@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S8](README.md) · 8h · the app learns upload state over a WebSocket; a worker re-reads every stored file and proves its hash; abandoned uploads are closed.
-- iOS side: [F15 Realtime](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S8-realtime-push-quality/F15-realtime.md). Contract: [01-api §11](../../feature-docs/01-api.md#11-websocket). Inside: [03 §3–5](../../feature-docs/03-sync-uploads-realtime.md#3-integrity).
+- iOS side: [F15 Realtime](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S8-realtime-push-quality/F15-realtime.md). Contract: [01-api §11](../../feature-docs/01-api.md#k-websocket). Inside: [03 §3–5](../../feature-docs/03-sync-uploads-realtime.md#c-integrity).
 
 </dd></dl>
 
@@ -11,17 +11,17 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Hub](#1-hub)
-3. [2. WebSocket route](#2-websocket-route)
-4. [3. Worker](#3-worker)
-5. [4. Run the worker on the server](#4-run-the-worker-on-the-server)
-6. [Tests](#tests)
-7. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [1. Hub](#b-hub)
+3. [2. WebSocket route](#c-websocket-route)
+4. [3. Worker](#d-worker)
+5. [4. Run the worker on the server](#e-run-the-worker-on-the-server)
+6. [Tests](#f-tests)
+7. [Feature done](#g-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -30,11 +30,11 @@
 
 | Step | Hours | Files |
 |---|---|---|
-| [1](#1-hub) | 2 | `src/modules/realtime/hub.ts` |
-| [2](#2-websocket-route) | 2 | `src/modules/realtime/websocket-routes.ts`, `src/app.ts`, `src/main.ts` |
-| [3](#3-worker) | 2.5 | `migrations/0010_verify_worker.sql`, `src/workers/verify.ts`, `src/workers/abandoned.ts`, `src/worker.ts` |
-| [4](#4-run-the-worker-on-the-server) | 0.5 | `deploy/compose.yml` |
-| [Tests](#tests) | 1 | `test/helpers.ts`, `test/fixtures.ts`, `test/ws.test.ts`, `test/worker.test.ts` |
+| [1](#b-hub) | 2 | `src/modules/realtime/hub.ts` |
+| [2](#c-websocket-route) | 2 | `src/modules/realtime/websocket-routes.ts`, `src/app.ts`, `src/main.ts` |
+| [3](#d-worker) | 2.5 | `migrations/0010_verify_worker.sql`, `src/workers/verify.ts`, `src/workers/abandoned.ts`, `src/worker.ts` |
+| [4](#e-run-the-worker-on-the-server) | 0.5 | `deploy/compose.yml` |
+| [Tests](#f-tests) | 1 | `test/helpers.ts`, `test/fixtures.ts`, `test/ws.test.ts`, `test/worker.test.ts` |
 
 ```mermaid
 sequenceDiagram
@@ -62,11 +62,11 @@ npm install @fastify/websocket && npm install -D @types/ws
 
 </dd></dl>
 
-## 1. Hub
+## B. Hub
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -76,7 +76,7 @@ npm install @fastify/websocket && npm install -D @types/ws
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -290,11 +290,11 @@ export function uploadMessage(row: UploadRow): object | undefined {
 
 </dd></dl>
 
-## 2. WebSocket route
+## C. WebSocket route
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -317,7 +317,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -690,11 +690,11 @@ npx wscat@6 -c ws://localhost:3000/ws
 
 </dd></dl>
 
-## 3. Worker
+## D. Worker
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -717,7 +717,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -975,7 +975,7 @@ npm run migrate && npm run worker:dev
 
 </dd></dl>
 
-## 4. Run the worker on the server
+## E. Run the worker on the server
 
 <dl><dd>
 
@@ -1079,7 +1079,7 @@ volumes:
 
 </dd></dl>
 
-## Tests
+## F. Tests
 
 <dl><dd>
 
@@ -1369,7 +1369,7 @@ npm test
 
 </dd></dl>
 
-## Feature done
+## G. Feature done
 
 <dl><dd>
 

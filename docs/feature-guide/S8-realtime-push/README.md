@@ -10,14 +10,14 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Tasks](#tasks)
-3. [Done](#done)
-4. [Self-check](#self-check)
+1. [Overview](#a-overview)
+2. [Tasks](#b-tasks)
+3. [Done](#c-done)
+4. [Self-check](#d-self-check)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -39,22 +39,22 @@ flowchart LR
 
 </dd></dl>
 
-## Tasks
+## B. Tasks
 
 <dl><dd>
 
 | Task | What | Guide | Hours | Status |
 |---|---|---|---|---|
-| F15.1 | Hub | [F15 §1](F15-realtime.md#1-hub) | 2 | not start |
-| F15.2 | `/ws` route, app, main | [F15 §2](F15-realtime.md#2-websocket-route) | 2 | not start |
-| F15.3 | Worker: verify, abandoned (split: claim · hash · loop) | [F15 §3](F15-realtime.md#3-worker) | 2.5 | not start |
-| F15.4 | Worker container, tests | [F15 §4](F15-realtime.md#4-run-the-worker-on-the-server) | 1.5 | not start |
-| F16.1 | Firebase setup, devices | [F16 §1–2](F16-push.md#1-firebase-setup) | 1.5 | not start |
-| F16.2 | Sending, tests | [F16 §3](F16-push.md#3-sending) | 1.5 | not start |
+| F15.1 | Hub | [F15 §1](F15-realtime.md#b-hub) | 2 | not start |
+| F15.2 | `/ws` route, app, main | [F15 §2](F15-realtime.md#c-websocket-route) | 2 | not start |
+| F15.3 | Worker: verify, abandoned (split: claim · hash · loop) | [F15 §3](F15-realtime.md#d-worker) | 2.5 | not start |
+| F15.4 | Worker container, tests | [F15 §4](F15-realtime.md#e-run-the-worker-on-the-server) | 1.5 | not start |
+| F16.1 | Firebase setup, devices | [F16 §1–2](F16-push.md#b-firebase-setup) | 1.5 | not start |
+| F16.2 | Sending, tests | [F16 §3](F16-push.md#d-sending) | 1.5 | not start |
 
 </dd></dl>
 
-## Done
+## C. Done
 
 <dl><dd>
 
@@ -63,7 +63,7 @@ flowchart LR
 
 </dd></dl>
 
-## Self-check
+## D. Self-check
 
 <dl><dd>
 

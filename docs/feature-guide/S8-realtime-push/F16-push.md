@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S8](README.md) · 3h · each app registers its Firebase Cloud Messaging (FCM) token; when the last upload of a session is verified, the user's phones get one push that opens that session.
-- App side: [iOS F16](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S8-realtime-push-quality/F16-push-deeplinks.md) · [Android F16](https://github.com/DAMHONGDUC/site-log-android/blob/main/docs/feature-guide/S8-realtime-push-quality/F16-push-deeplinks.md). Contract: [01-api §10](../../feature-docs/01-api.md#10-devices). Why FCM: [B09](../../feature-docs/00-overview.md#b09--firebase-cloud-messaging-for-push).
+- App side: [iOS F16](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S8-realtime-push-quality/F16-push-deeplinks.md) · [Android F16](https://github.com/DAMHONGDUC/site-log-android/blob/main/docs/feature-guide/S8-realtime-push-quality/F16-push-deeplinks.md). Contract: [01-api §10](../../feature-docs/01-api.md#j-devices). Why FCM: [B09](../../feature-docs/00-overview.md#ix-b09--firebase-cloud-messaging-for-push).
 
 </dd></dl>
 
@@ -11,16 +11,16 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Firebase setup](#1-firebase-setup)
-3. [2. Devices](#2-devices)
-4. [3. Sending](#3-sending)
-5. [Tests](#tests)
-6. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [1. Firebase setup](#b-firebase-setup)
+3. [2. Devices](#c-devices)
+4. [3. Sending](#d-sending)
+5. [Tests](#e-tests)
+6. [Feature done](#f-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -29,10 +29,10 @@
 
 | Step | Hours | Files |
 |---|---|---|
-| [1](#1-firebase-setup) | 0.5 | Firebase console: APNs key for iOS; no new backend secret |
-| [2](#2-devices) | 1 | `migrations/0011_devices.sql`, `src/modules/devices/devices-routes.ts`, `src/modules/account/account-routes.ts`, `src/app.ts` |
-| [3](#3-sending) | 1 | `src/integrations/fcm.ts`, `src/workers/verify.ts`, `src/worker.ts` |
-| [Tests](#tests) | 0.5 | `test/worker.test.ts`, `test/devices.test.ts`, `test/push.test.ts` |
+| [1](#b-firebase-setup) | 0.5 | Firebase console: APNs key for iOS; no new backend secret |
+| [2](#c-devices) | 1 | `migrations/0011_devices.sql`, `src/modules/devices/devices-routes.ts`, `src/modules/account/account-routes.ts`, `src/app.ts` |
+| [3](#d-sending) | 1 | `src/integrations/fcm.ts`, `src/workers/verify.ts`, `src/worker.ts` |
+| [Tests](#e-tests) | 0.5 | `test/worker.test.ts`, `test/devices.test.ts`, `test/push.test.ts` |
 
 ```mermaid
 sequenceDiagram
@@ -56,7 +56,7 @@ sequenceDiagram
 
 </dd></dl>
 
-## 1. Firebase setup
+## B. Firebase setup
 
 <dl><dd>
 
@@ -75,11 +75,11 @@ sequenceDiagram
 
 </dd></dl>
 
-## 2. Devices
+## C. Devices
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -92,7 +92,7 @@ sequenceDiagram
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -281,11 +281,11 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
 
 </dd></dl>
 
-## 3. Sending
+## D. Sending
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -302,7 +302,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -640,7 +640,7 @@ npm run migrate && npm run worker:dev
 
 </dd></dl>
 
-## Tests
+## E. Tests
 
 <dl><dd>
 
@@ -830,7 +830,7 @@ npm test
 
 </dd></dl>
 
-## Feature done
+## F. Feature done
 
 <dl><dd>
 

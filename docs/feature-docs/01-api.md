@@ -118,7 +118,7 @@
 
 <dl><dd>
 
-- `DELETE /account` → aborts the caller's unfinished uploads, deletes their phrases, devices and the Firebase user, and marks the member removed. Photos, issues and reports they made belong to the company and stay, shown as made by a former member ([05 §8](05-team-and-roles.md#h-removing-a-member-deleting-an-account)). Safe to repeat; a repeat returns zeros. The last Admin gets `409 last_admin`.
+- `DELETE /account` → aborts the caller's unfinished uploads, deletes their phrases, devices and the Firebase user, and marks the member removed. Photos, issues and reports they made belong to the company and stay, shown as made by a former member ([05 §H](05-team-and-roles.md#h-removing-a-member-deleting-an-account)). Safe to repeat; a repeat returns zeros. The last Admin gets `409 last_admin`.
 
 ```json
 { "abortedUploads": 1, "deletedRows": 18 }
@@ -210,7 +210,7 @@ POST /sync/push
 | `unknown_field:<name>` | A field the table does not have |
 | `invalid_row:<code>` | A value or rule broke: `23502` missing value, `23514` rule (e.g. half a pin), `23505` duplicate, `22…` wrong type |
 | `missing_parent` | A referenced row is not on the server and not in the batch |
-| `forbidden:<action>` | The project is not reachable, or the role may not do this ([05 §3](05-team-and-roles.md#c-permissions)) |
+| `forbidden:<action>` | The project is not reachable, or the role may not do this ([05 §C](05-team-and-roles.md#c-permissions)) |
 
 - Rules the server applies, whatever the timestamps say:
   - `sessions.state` only moves forward: `draft < active < closed < exported`.
@@ -241,7 +241,7 @@ POST /sync/push
 | `checklist_results` | `runId`, `templateItemId`, `outcome` (`pass` · `fail` · `na` · `null`), `note`, `issueId`, `answeredAt` | `runId`, `templateItemId` | `runId` + `templateItemId` | F12 |
 
 - Every pulled row also carries `id`, `rev`, `clientUpdatedAt`, `deletedAt` and `createdBy` (the member who made it, set by the server).
-- Pull returns only rows of reachable projects; `phrases` are personal and sync only to their owner ([05 §6](05-team-and-roles.md#f-sync-with-shared-projects)).
+- Pull returns only rows of reachable projects; `phrases` are personal and sync only to their owner ([05 §F](05-team-and-roles.md#f-sync-with-shared-projects)).
 - A pin is `planSheetId` + `pinX` + `pinY` (each 0…1) together, or all three `null`.
 - `latitude` and `longitude` are both set or both `null`.
 
@@ -263,7 +263,7 @@ POST /sync/push
 | Plan sheet | `projects/{projectId}/plans/{sheetId}.{pdf·jpg·png·heic}` |
 | Branding logo | `company/branding/{logoId}.{png·jpg}` |
 
-- Any other shape, `..` or a leading `/` → `400 invalid_key`; a project the caller may not write ([05 §3](05-team-and-roles.md#c-permissions)) → `403 forbidden`.
+- Any other shape, `..` or a leading `/` → `400 invalid_key`; a project the caller may not write ([05 §C](05-team-and-roles.md#c-permissions)) → `403 forbidden`.
 
 </dd></dl>
 

@@ -27,7 +27,7 @@
 
 <dl><dd>
 
-- The company has one counter, `sync_counter.last_rev` ([05 §6](05-team-and-roles.md#f-sync-with-shared-projects)). Every row a push writes gets the next number in `rev`.
+- The company has one counter, `sync_counter.last_rev` ([05 §F](05-team-and-roles.md#f-sync-with-shared-projects)). Every row a push writes gets the next number in `rev`.
 - A push first locks the `sync_counter` row (`select … for update`). A second push waits, so revs are committed in order.
 
 | Why not a timestamp or a sequence | What goes wrong |

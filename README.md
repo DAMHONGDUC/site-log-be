@@ -26,7 +26,7 @@
 
 <dl><dd>
 
-- The code of S0–S10 is in the repository: every call of [01-api §3](docs/feature-docs/01-api.md#c-endpoints), the worker, migrations `0001`–`0012`, the AWS CDK app (`infra/`) and CI. `npm test`: 104 tests green against Postgres 16; format, lint, typecheck, the OpenAPI check, build and `cdk synth` pass.
+- The code of S0–S10 is in the repository: every call of [01-api §C](docs/feature-docs/01-api.md#c-endpoints), the worker, migrations `0001`–`0012`, the AWS CDK app (`infra/`) and CI. `npm test`: 104 tests green against Postgres 16; format, lint, typecheck, the OpenAPI check, build and `cdk synth` pass.
 - Not running anywhere yet: AWS, Firebase and SES accounts, DNS and the first deploy are still to do ([ROADMAP](docs/ROADMAP.md) P0, S0.3, S9, S10.9, P4).
 - S0–S9 code comes from the guides as written; S10 (team and roles) was built from [05-team-and-roles](docs/feature-docs/05-team-and-roles.md) and is described in [F19](docs/feature-guide/S10-team-roles/F19-team-roles.md).
 
@@ -78,8 +78,8 @@ curl localhost:3000/health
 
 <dl><dd>
 
-- Every call the apps make: 24 method + path pairs (01-api §3 lists them in 23 rows; `PATCH` and `DELETE /members/:uid` share one). The contract (bodies, errors) is [01-api](docs/feature-docs/01-api.md); this list mirrors its [§3](docs/feature-docs/01-api.md#c-endpoints) — change both together.
-- Base URL `https://api.<domain>`; `Bearer` = Firebase ID token in `Authorization`; errors follow [§2](docs/feature-docs/01-api.md#b-error-contract). The file bytes go straight to S3 with the presigned `PUT` URLs, not through this server.
+- Every call the apps make: 24 method + path pairs (01-api §C lists them in 23 rows; `PATCH` and `DELETE /members/:uid` share one). The contract (bodies, errors) is [01-api](docs/feature-docs/01-api.md); this list mirrors its [§C](docs/feature-docs/01-api.md#c-endpoints) — change both together.
+- Base URL `https://api.<domain>`; `Bearer` = Firebase ID token in `Authorization`; errors follow [§B](docs/feature-docs/01-api.md#b-error-contract). The file bytes go straight to S3 with the presigned `PUT` URLs, not through this server.
 
 | # | Group | Method | Path | Auth | Does | Spec | Feature |
 |---|---|---|---|---|---|---|---|

@@ -164,7 +164,7 @@ flowchart LR
 
 | Check | How |
 |---|---|
-| Contract | Every row of [01-api §3](feature-docs/01-api.md#c-endpoints) answers on staging and production as documented |
+| Contract | Every row of [01-api §C](feature-docs/01-api.md#c-endpoints) answers on staging and production as documented |
 | Tests | `npm test`, `npm run lint`, `npm run typecheck` green in CI on every PR |
 | Deploy | Merge to `main` → staging; approved release → production; both through CDK and GitHub Actions |
 | Ops | Alarms, uptime check, nightly purge, backups and a tested restore |

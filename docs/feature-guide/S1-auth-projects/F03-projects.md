@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S1](README.md) · 3h · the server tables for projects, locations and sessions, ready for F04 sync.
-- iOS side: [F03 Projects](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S1-auth-projects/F03-projects.md). Contract: [01-api §6.3](../../feature-docs/01-api.md#63-synced-tables). Rules: [02-database §5](../../feature-docs/02-database.md#5-rules).
+- iOS side: [F03 Projects](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S1-auth-projects/F03-projects.md). Contract: [01-api §6.3](../../feature-docs/01-api.md#iii-synced-tables). Rules: [02-database §5](../../feature-docs/02-database.md#e-rules).
 
 </dd></dl>
 
@@ -11,15 +11,15 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Migration](#1-migration)
-3. [2. Registry](#2-registry)
-4. [Tests](#tests)
-5. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [1. Migration](#b-migration)
+3. [2. Registry](#c-registry)
+4. [Tests](#d-tests)
+5. [Feature done](#e-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -28,9 +28,9 @@
 
 | Step | Hours | Files |
 |---|---|---|
-| [1](#1-migration) | 2 | `migrations/0001_projects.sql` |
-| [2](#2-registry) | 0.5 | `src/modules/sync/tables.ts` |
-| [Tests](#tests) | 0.5 | `test/projects.test.ts` |
+| [1](#b-migration) | 2 | `migrations/0001_projects.sql` |
+| [2](#c-registry) | 0.5 | `src/modules/sync/tables.ts` |
+| [Tests](#d-tests) | 0.5 | `test/projects.test.ts` |
 
 ```mermaid
 erDiagram
@@ -49,11 +49,11 @@ erDiagram
 
 </dd></dl>
 
-## 1. Migration
+## B. Migration
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -66,7 +66,7 @@ erDiagram
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -86,7 +86,7 @@ erDiagram
 <details open>
 <summary><b>Hint 1 · Idea</b></summary>
 
-- Each table: the five sync columns, its business columns ([01-api §6.3](../../feature-docs/01-api.md#63-synced-tables) in `snake_case`), `unique (uid, id)`, foreign keys with `uid`, index `(uid, rev)`.
+- Each table: the five sync columns, its business columns ([01-api §6.3](../../feature-docs/01-api.md#iii-synced-tables) in `snake_case`), `unique (uid, id)`, foreign keys with `uid`, index `(uid, rev)`.
 
 </details>
 
@@ -198,11 +198,11 @@ npm run migrate
 
 </dd></dl>
 
-## 2. Registry
+## C. Registry
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -215,7 +215,7 @@ npm run migrate
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -327,7 +327,7 @@ export function findSyncTable(name: string): SyncTable | undefined {
 
 </dd></dl>
 
-## Tests
+## D. Tests
 
 <dl><dd>
 
@@ -429,7 +429,7 @@ npm test
 
 </dd></dl>
 
-## Feature done
+## E. Feature done
 
 <dl><dd>
 

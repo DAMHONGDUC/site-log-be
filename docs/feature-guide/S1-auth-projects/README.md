@@ -10,14 +10,14 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Tasks](#tasks)
-3. [Done](#done)
-4. [Self-check](#self-check)
+1. [Overview](#a-overview)
+2. [Tasks](#b-tasks)
+3. [Done](#c-done)
+4. [Self-check](#d-self-check)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -40,22 +40,22 @@ flowchart LR
 
 </dd></dl>
 
-## Tasks
+## B. Tasks
 
 <dl><dd>
 
 | Task | What | Guide | Hours | Status |
 |---|---|---|---|---|
-| F02.1 | `requireUser` | [F02 §1](F02-auth.md#1-token-check) | 1 | not start |
-| F02.2 | S3 storage | [F02 §2](F02-auth.md#2-s3-storage) | 1 | not start |
-| F02.3 | `DELETE /account` | [F02 §3](F02-auth.md#3-account-deletion) | 1 | not start |
-| F02.4 | Real Firebase, token script, tests | [F02 §4](F02-auth.md#4-run-it-with-real-firebase) | 1 | not start |
-| F03.1 | `0001_projects.sql` | [F03 §1](F03-projects.md#1-migration) | 2 | not start |
-| F03.2 | Registry entries, tests | [F03 §2](F03-projects.md#2-registry) | 1 | not start |
+| F02.1 | `requireUser` | [F02 §1](F02-auth.md#b-token-check) | 1 | not start |
+| F02.2 | S3 storage | [F02 §2](F02-auth.md#c-s3-storage) | 1 | not start |
+| F02.3 | `DELETE /account` | [F02 §3](F02-auth.md#d-account-deletion) | 1 | not start |
+| F02.4 | Real Firebase, token script, tests | [F02 §4](F02-auth.md#e-run-it-with-real-firebase) | 1 | not start |
+| F03.1 | `0001_projects.sql` | [F03 §1](F03-projects.md#b-migration) | 2 | not start |
+| F03.2 | Registry entries, tests | [F03 §2](F03-projects.md#c-registry) | 1 | not start |
 
 </dd></dl>
 
-## Done
+## C. Done
 
 <dl><dd>
 
@@ -64,7 +64,7 @@ flowchart LR
 
 </dd></dl>
 
-## Self-check
+## D. Self-check
 
 <dl><dd>
 

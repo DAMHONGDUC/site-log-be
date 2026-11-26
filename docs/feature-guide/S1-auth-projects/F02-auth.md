@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S1](README.md) · 4h · every route knows who is calling; an account can be deleted completely.
-- iOS side: [F02 Auth](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S1-auth-projects/F02-auth.md). Contract: [01-api §2, §5](../../feature-docs/01-api.md#5-account).
+- iOS side: [F02 Auth](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S1-auth-projects/F02-auth.md). Contract: [01-api §2, §5](../../feature-docs/01-api.md#e-account).
 
 </dd></dl>
 
@@ -11,17 +11,17 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Token check](#1-token-check)
-3. [2. S3 storage](#2-s3-storage)
-4. [3. Account deletion](#3-account-deletion)
-5. [4. Run it with real Firebase](#4-run-it-with-real-firebase)
-6. [Tests](#tests)
-7. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [1. Token check](#b-token-check)
+3. [2. S3 storage](#c-s3-storage)
+4. [3. Account deletion](#d-account-deletion)
+5. [4. Run it with real Firebase](#e-run-it-with-real-firebase)
+6. [Tests](#f-tests)
+7. [Feature done](#g-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -31,11 +31,11 @@
 
 | Step | Hours | Files |
 |---|---|---|
-| [1](#1-token-check) | 1 | `src/core/auth.ts` |
-| [2](#2-s3-storage) | 1 | `src/integrations/storage.ts` |
-| [3](#3-account-deletion) | 1 | `src/modules/sync/tables.ts`, `src/modules/account/account-routes.ts`, `src/app.ts` |
-| [4](#4-run-it-with-real-firebase) | 0.5 | `src/main.ts`, `scripts/dev-token.ts` |
-| [Tests](#tests) | 0.5 | `test/helpers.ts`, `test/auth.test.ts`, `test/account.test.ts` |
+| [1](#b-token-check) | 1 | `src/core/auth.ts` |
+| [2](#c-s3-storage) | 1 | `src/integrations/storage.ts` |
+| [3](#d-account-deletion) | 1 | `src/modules/sync/tables.ts`, `src/modules/account/account-routes.ts`, `src/app.ts` |
+| [4](#e-run-it-with-real-firebase) | 0.5 | `src/main.ts`, `scripts/dev-token.ts` |
+| [Tests](#f-tests) | 0.5 | `test/helpers.ts`, `test/auth.test.ts`, `test/account.test.ts` |
 
 ```mermaid
 sequenceDiagram
@@ -61,11 +61,11 @@ npm install firebase-admin @aws-sdk/client-s3 && npm install -D aws-sdk-client-m
 
 </dd></dl>
 
-## 1. Token check
+## B. Token check
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -78,7 +78,7 @@ npm install firebase-admin @aws-sdk/client-s3 && npm install -D aws-sdk-client-m
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -245,11 +245,11 @@ export function makeRequireUser(tokens: TokenVerifier) {
 
 </dd></dl>
 
-## 2. S3 storage
+## C. S3 storage
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -270,7 +270,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -422,11 +422,11 @@ export class Storage {
 
 </dd></dl>
 
-## 3. Account deletion
+## D. Account deletion
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -451,7 +451,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -670,16 +670,16 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
 
 </dd></dl>
 
-## 4. Run it with real Firebase
+## E. Run it with real Firebase
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the server checks real tokens; you can get one from the terminal.
-- **Check:** the demo in [Overview](#overview).
+- **Check:** the demo in [Overview](#a-overview).
 
 | Action | File | Holds |
 |---|---|---|
@@ -689,7 +689,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -833,7 +833,7 @@ curl -s -X DELETE localhost:3000/account -H "Authorization: Bearer $TOKEN"
 
 </dd></dl>
 
-## Tests
+## F. Tests
 
 <dl><dd>
 
@@ -1100,7 +1100,7 @@ npm test
 
 </dd></dl>
 
-## Feature done
+## G. Feature done
 
 <dl><dd>
 

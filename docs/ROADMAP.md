@@ -13,18 +13,18 @@
 
 <dl><dd>
 
-1. [Phases](#phases)
-2. [P0 — Accounts and access](#p0--accounts-and-access--4h)
-3. [P1 — Close the doc gaps](#p1--close-the-doc-gaps--8h)
-4. [P2 — Build S0–S9](#p2--build-s0s9--70h)
-5. [P3 — Build S10 team and roles](#p3--build-s10-team-and-roles--26h)
-6. [P4 — Hardening](#p4--hardening--12h)
-7. [Done when](#done-when)
-8. [Risks](#risks)
+1. [Phases](#a-phases)
+2. [P0 — Accounts and access](#b-p0--accounts-and-access--4h)
+3. [P1 — Close the doc gaps](#c-p1--close-the-doc-gaps--8h)
+4. [P2 — Build S0–S9](#d-p2--build-s0s9--70h)
+5. [P3 — Build S10 team and roles](#e-p3--build-s10-team-and-roles--26h)
+6. [P4 — Hardening](#f-p4--hardening--12h)
+7. [Done when](#g-done-when)
+8. [Risks](#h-risks)
 
 </dd></dl>
 
-## Phases
+## A. Phases
 
 <dl><dd>
 
@@ -50,7 +50,7 @@ flowchart LR
 
 </dd></dl>
 
-## P0 — Accounts and access · 4h
+## B. P0 — Accounts and access · 4h
 
 <dl><dd>
 
@@ -62,18 +62,18 @@ flowchart LR
 
 </dd></dl>
 
-## P1 — Close the doc gaps · 8h
+## C. P1 — Close the doc gaps · 8h
 
 <dl><dd>
 
 - [x] **BE.P1.1** - [Guide] - [5h] - F19 from skeleton to a full guide with compiled and tested code, like S0–S9: migration `0012_team.sql` (incl. `devices.kinds`, `issues.assignee_uid`), access, sync scope, keys, the ten team calls, SES mail, push kinds, `due-soon` worker job
 - [x] **BE.P1.2** - [Guide] - [1h] - F19 tests table: preview, resend, PATCH projects, activity paging, push per kind and per device `kinds`
-- [x] **BE.P1.3** - [Docs] - [1h] - Hours: F19 16h → 26h on the [sprint board](feature-guide/README.md#sprint-board), the S10 README and the app roadmaps' backend rows
+- [x] **BE.P1.3** - [Docs] - [1h] - Hours: F19 16h → 26h on the [sprint board](feature-guide/README.md#a-sprint-board), the S10 README and the app roadmaps' backend rows
 - [ ] **BE.P1.4** - [Docs] - [1h] - Re-read 01-api against every guide: each endpoint and error code has a route file and a test row
 
 </dd></dl>
 
-## P2 — Build S0–S9 · 70h
+## D. P2 — Build S0–S9 · 70h
 
 <dl><dd>
 
@@ -128,7 +128,7 @@ flowchart LR
 
 </dd></dl>
 
-## P3 — Build S10 team and roles · 26h
+## E. P3 — Build S10 team and roles · 26h
 
 <dl><dd>
 
@@ -146,7 +146,7 @@ flowchart LR
 
 </dd></dl>
 
-## P4 — Hardening · 12h
+## F. P4 — Hardening · 12h
 
 <dl><dd>
 
@@ -158,13 +158,13 @@ flowchart LR
 
 </dd></dl>
 
-## Done when
+## G. Done when
 
 <dl><dd>
 
 | Check | How |
 |---|---|
-| Contract | Every row of [01-api §3](feature-docs/01-api.md#3-endpoints) answers on staging and production as documented |
+| Contract | Every row of [01-api §3](feature-docs/01-api.md#c-endpoints) answers on staging and production as documented |
 | Tests | `npm test`, `npm run lint`, `npm run typecheck` green in CI on every PR |
 | Deploy | Merge to `main` → staging; approved release → production; both through CDK and GitHub Actions |
 | Ops | Alarms, uptime check, nightly purge, backups and a tested restore |
@@ -173,7 +173,7 @@ flowchart LR
 
 </dd></dl>
 
-## Risks
+## H. Risks
 
 <dl><dd>
 

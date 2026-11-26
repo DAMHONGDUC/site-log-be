@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S1](README.md) · 3h · the server tables for projects, locations and sessions, ready for F04 sync.
-- iOS side: [F03 Projects](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S1-auth-projects/F03-projects.md). Contract: [01-api §6.3](../../feature-docs/01-api.md#iii-synced-tables). Rules: [02-database §5](../../feature-docs/02-database.md#e-rules).
+- iOS side: [F03 Projects](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S1-auth-projects/F03-projects.md). Contract: [01-api §F.III](../../feature-docs/01-api.md#iii-synced-tables). Rules: [02-database §E](../../feature-docs/02-database.md#e-rules).
 
 </dd></dl>
 
@@ -86,7 +86,7 @@ erDiagram
 <details open>
 <summary><b>Hint 1 · Idea</b></summary>
 
-- Each table: the five sync columns, its business columns ([01-api §6.3](../../feature-docs/01-api.md#iii-synced-tables) in `snake_case`), `unique (uid, id)`, foreign keys with `uid`, index `(uid, rev)`.
+- Each table: the five sync columns, its business columns ([01-api §F.III](../../feature-docs/01-api.md#iii-synced-tables) in `snake_case`), `unique (uid, id)`, foreign keys with `uid`, index `(uid, rev)`.
 
 </details>
 

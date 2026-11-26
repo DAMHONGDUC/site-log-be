@@ -46,12 +46,12 @@ flowchart LR
 
 | Task | What | Guide | Hours | Status |
 |---|---|---|---|---|
-| F02.1 | `requireUser` | [F02 §1](F02-auth.md#b-token-check) | 1 | not start |
-| F02.2 | S3 storage | [F02 §2](F02-auth.md#c-s3-storage) | 1 | not start |
-| F02.3 | `DELETE /account` | [F02 §3](F02-auth.md#d-account-deletion) | 1 | not start |
-| F02.4 | Real Firebase, token script, tests | [F02 §4](F02-auth.md#e-run-it-with-real-firebase) | 1 | not start |
-| F03.1 | `0001_projects.sql` | [F03 §1](F03-projects.md#b-migration) | 2 | not start |
-| F03.2 | Registry entries, tests | [F03 §2](F03-projects.md#c-registry) | 1 | not start |
+| F02.1 | `requireUser` | [F02 §B](F02-auth.md#b-token-check) | 1 | not start |
+| F02.2 | S3 storage | [F02 §C](F02-auth.md#c-s3-storage) | 1 | not start |
+| F02.3 | `DELETE /account` | [F02 §D](F02-auth.md#d-account-deletion) | 1 | not start |
+| F02.4 | Real Firebase, token script, tests | [F02 §E](F02-auth.md#e-run-it-with-real-firebase) | 1 | not start |
+| F03.1 | `0001_projects.sql` | [F03 §B](F03-projects.md#b-migration) | 2 | not start |
+| F03.2 | Registry entries, tests | [F03 §C](F03-projects.md#c-registry) | 1 | not start |
 
 </dd></dl>
 

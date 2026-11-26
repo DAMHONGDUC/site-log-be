@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S1](README.md) · 4h · every route knows who is calling; an account can be deleted completely.
-- iOS side: [F02 Auth](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S1-auth-projects/F02-auth.md). Contract: [01-api §2, §5](../../feature-docs/01-api.md#e-account).
+- iOS side: [F02 Auth](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S1-auth-projects/F02-auth.md). Contract: [01-api §B, §E](../../feature-docs/01-api.md#e-account).
 
 </dd></dl>
 

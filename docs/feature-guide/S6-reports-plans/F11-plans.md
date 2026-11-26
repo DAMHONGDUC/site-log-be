@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S6](README.md) · 2h · plan sheets sync; issues can pin to them; plan files upload under `…/plans/`.
-- iOS side: [F11 Plans](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S6-reports-plans/F11-plans.md). Contract: [01-api §6.3, §7.1](../../feature-docs/01-api.md#71-keys).
+- iOS side: [F11 Plans](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S6-reports-plans/F11-plans.md). Contract: [01-api §6.3, §7.1](../../feature-docs/01-api.md#i-keys).
 
 </dd></dl>
 
@@ -11,14 +11,14 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Migration and registry](#1-migration-and-registry)
-3. [Tests](#tests)
-4. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [1. Migration and registry](#b-migration-and-registry)
+3. [Tests](#c-tests)
+4. [Feature done](#d-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -39,7 +39,7 @@ erDiagram
 
 </dd></dl>
 
-## 1. Migration and registry
+## B. Migration and registry
 
 <dl><dd>
 
@@ -265,7 +265,7 @@ npm run migrate
 
 </dd></dl>
 
-## Tests
+## C. Tests
 
 <dl><dd>
 
@@ -364,7 +364,7 @@ npm test
 
 </dd></dl>
 
-## Feature done
+## D. Feature done
 
 <dl><dd>
 

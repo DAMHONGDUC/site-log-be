@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S6](README.md) · 4h · report branding syncs (one row per user); anyone holding a PDF can check a printed code at `GET /verify/:code`.
-- iOS side: [F10 Reports](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S6-reports-plans/F10-reports.md). Contract: [01-api §9](../../feature-docs/01-api.md#9-verify).
+- iOS side: [F10 Reports](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S6-reports-plans/F10-reports.md). Contract: [01-api §9](../../feature-docs/01-api.md#i-verify).
 
 </dd></dl>
 
@@ -11,15 +11,15 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Branding table](#1-branding-table)
-3. [2. Verify endpoint](#2-verify-endpoint)
-4. [Tests](#tests)
-5. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [1. Branding table](#b-branding-table)
+3. [2. Verify endpoint](#c-verify-endpoint)
+4. [Tests](#d-tests)
+5. [Feature done](#e-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -28,9 +28,9 @@
 
 | Step | Hours | Files |
 |---|---|---|
-| [1](#1-branding-table) | 1 | `migrations/0007_report_branding.sql`, `src/modules/sync/tables.ts` |
-| [2](#2-verify-endpoint) | 2 | `src/modules/uploads/verify/verify-routes.ts`, `src/app.ts` |
-| [Tests](#tests) | 1 | `test/fixtures.ts`, `test/verify.test.ts`, `test/branding.test.ts` |
+| [1](#b-branding-table) | 1 | `migrations/0007_report_branding.sql`, `src/modules/sync/tables.ts` |
+| [2](#c-verify-endpoint) | 2 | `src/modules/uploads/verify/verify-routes.ts`, `src/app.ts` |
+| [Tests](#d-tests) | 1 | `test/fixtures.ts`, `test/verify.test.ts`, `test/branding.test.ts` |
 
 ```mermaid
 flowchart LR
@@ -42,7 +42,7 @@ flowchart LR
 
 </dd></dl>
 
-## 1. Branding table
+## B. Branding table
 
 <dl><dd>
 
@@ -234,11 +234,11 @@ export function findSyncTable(name: string): SyncTable | undefined {
 
 </dd></dl>
 
-## 2. Verify endpoint
+## C. Verify endpoint
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -249,7 +249,7 @@ export function findSyncTable(name: string): SyncTable | undefined {
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -392,7 +392,7 @@ curl -s localhost:3000/verify/<code from F06> | jq
 
 </dd></dl>
 
-## Tests
+## D. Tests
 
 <dl><dd>
 
@@ -580,7 +580,7 @@ npm test
 
 </dd></dl>
 
-## Feature done
+## E. Feature done
 
 <dl><dd>
 

@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Run the backend on your Mac and point the SiteLog app at it, on the simulator or a real iPhone, to test a feature end to end before it reaches staging.
-- Works from S1 on; each sprint's scenarios are in [§6](#f-scenarios).
+- Works from S1 on; each sprint's scenarios are in [§F](#f-scenarios).
 
 </dd></dl>
 
@@ -83,7 +83,7 @@ curl localhost:3000/health
 |---|---|
 | `DATABASE_URL` | `postgres://sitelog:sitelog@localhost:5432/sitelog` |
 | `S3_ENDPOINT` · `S3_BUCKET` · `AWS_REGION` | `http://localhost:9000` · `sitelog-dev` · `ap-southeast-1` (as in `.env.example`) |
-| `FIREBASE_SERVICE_ACCOUNT_BASE64` | the `sitelog-dev` key (F00a §3) |
+| `FIREBASE_SERVICE_ACCOUNT_BASE64` | the `sitelog-dev` key (F00a §D) |
 
 </dd></dl>
 
@@ -187,7 +187,7 @@ TOKEN=$(npm run -s token -- test1@example.com '<password>')
 | PUT to S3 `403 SignatureDoesNotMatch` | The app's `Content-Type` differs from `contentType` it sent to begin | Send the same value |
 | PUT to S3 `403 Request has expired` | URL older than 1 hour, or the simulator clock is wrong | The app refreshes (multipart) or begins again (single) |
 | Backend: `Could not load credentials from any providers` | SSO session expired | `aws sso login --profile sitelog`, restart `npm run dev` |
-| Pull returns nothing after a database reset | Old cursor | Reinstall the app (see [§7](#g-reset)) |
+| Pull returns nothing after a database reset | Old cursor | Reinstall the app (see [§G](#g-reset)) |
 | WebSocket closes `4001` right away | Token expired or another Firebase project | Refresh the token; check the project |
 | Port 3000 in use | Another `npm run dev` | `lsof -i :3000`, stop it |
 

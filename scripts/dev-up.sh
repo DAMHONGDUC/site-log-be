@@ -11,15 +11,15 @@ readonly COLIMA_CPUS=2
 source scripts/dev-lib.sh
 
 step 'Checking the machine'
-[ -f .env ] || fail '.env is missing: cp .env.example .env (guide §2)'
+[ -f .env ] || fail '.env is missing: cp .env.example .env (guide §B)'
 firebase_key="${FIREBASE_SERVICE_ACCOUNT_BASE64:-$(env_value FIREBASE_SERVICE_ACCOUNT_BASE64)}"
-[ -n "$firebase_key" ] || fail 'FIREBASE_SERVICE_ACCOUNT_BASE64 is empty in .env (guide §2, Firebase key)'
+[ -n "$firebase_key" ] || fail 'FIREBASE_SERVICE_ACCOUNT_BASE64 is empty in .env (guide §B, Firebase key)'
 node_major=$(node -p 'process.versions.node.split(".")[0]')
 [ "$node_major" -ge "$NODE_MAJOR_WANTED" ] ||
   echo "! Node $node_major found, the project wants $NODE_MAJOR_WANTED (brew install node@$NODE_MAJOR_WANTED)"
 
 if ! docker info >/dev/null 2>&1; then
-  command -v colima >/dev/null || fail 'Docker is not running and Colima is not installed (guide §2)'
+  command -v colima >/dev/null || fail 'Docker is not running and Colima is not installed (guide §B)'
   step "Starting Colima (${COLIMA_MEMORY_GB} GB)"
   colima start --memory "$COLIMA_MEMORY_GB" --cpu "$COLIMA_CPUS"
 fi

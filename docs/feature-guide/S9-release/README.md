@@ -43,11 +43,11 @@ flowchart LR
 
 | Task | What | Guide | Hours | Status |
 |---|---|---|---|---|
-| F18.1 | Tombstone purge | [F18 §1](F18-production.md#b-tombstone-purge) | 1 | not start |
-| F18.2 | Alarms and uptime | [F18 §2](F18-production.md#c-alarms-and-uptime) | 1.5 | not start |
-| F18.3 | Production stack, secrets, DNS | [F18 §3](F18-production.md#d-production-stack) | 1.5 | not start |
-| F18.4 | Release workflow, `v1.0.0` | [F18 §4](F18-production.md#e-release-workflow) | 0.5 | not start |
-| F18.5 | Restore test, review checklist | [F18 §5–6](F18-production.md#f-restore-test) | 1.5 | not start |
+| F18.1 | Tombstone purge | [F18 §B](F18-production.md#b-tombstone-purge) | 1 | not start |
+| F18.2 | Alarms and uptime | [F18 §C](F18-production.md#c-alarms-and-uptime) | 1.5 | not start |
+| F18.3 | Production stack, secrets, DNS | [F18 §D](F18-production.md#d-production-stack) | 1.5 | not start |
+| F18.4 | Release workflow, `v1.0.0` | [F18 §E](F18-production.md#e-release-workflow) | 0.5 | not start |
+| F18.5 | Restore test, review checklist | [F18 §F–G](F18-production.md#f-restore-test) | 1.5 | not start |
 
 </dd></dl>
 
@@ -57,7 +57,7 @@ flowchart LR
 
 - [ ] Production deployed through an approved tag; alarms and uptime green
 - [ ] Restore test done: date ____, `projects` rows ____
-- [ ] The App Store review checklist in F18 §6 is all ticked
+- [ ] The App Store review checklist in F18 §G is all ticked
 
 </dd></dl>
 

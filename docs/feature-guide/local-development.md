@@ -185,13 +185,13 @@ adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `docker: unknown command: docker compose` | Compose plugin not linked | §2, the `cli-plugins` line |
+| `docker: unknown command: docker compose` | Compose plugin not linked | §B, the `cli-plugins` line |
 | `port 5432 is already allocated` | An older Postgres container (started with `docker run`) holds the port, and you ran `docker compose up -d` by hand | Use `npm run dev:all`, which reuses it; or start only S3: `docker compose up -d s3` |
 | `InvalidLocationConstraint` or `SignatureDoesNotMatch` on every call | `AWS_REGION` differs from `RUSTFS_REGION` in `docker-compose.yml` | Keep both `ap-southeast-1` |
 | `NoSuchBucket` | Bucket not created after a reset | `npm run s3:bucket` |
-| Upload from the Android emulator times out | No `adb reverse` for 9000 | §4 |
+| Upload from the Android emulator times out | No `adb reverse` for 9000 | §D |
 | `S3_ENDPOINT is for local development only` at start | `NODE_ENV=production` with a local endpoint | Unset `S3_ENDPOINT` outside your Mac |
 | Every call `403` after sign-in | The account is not a member | `npm run seed:admin -- <email> <uid>`, or invite it from the Admin |
-| `Missing environment variable FIREBASE_SERVICE_ACCOUNT_BASE64` | `.env` key empty | §2, Firebase key |
+| `Missing environment variable FIREBASE_SERVICE_ACCOUNT_BASE64` | `.env` key empty | §B, Firebase key |
 
 </dd></dl>

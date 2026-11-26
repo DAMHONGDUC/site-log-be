@@ -815,10 +815,10 @@ cd infra && npx cdk deploy SiteLog-Staging
 
 | # | Do | Command / place |
 |---|---|---|
-| 1 | Firebase project `sitelog-prod` (F00a §3 again); the iOS Release build uses its `GoogleService-Info.plist`; upload the APNs key under Cloud Messaging ([F16 §1](../S8-realtime-push/F16-push.md#b-firebase-setup)) | console.firebase.google.com |
+| 1 | Firebase project `sitelog-prod` (F00a §D again); the iOS Release build uses its `GoogleService-Info.plist`; upload the APNs key under Cloud Messaging ([F16 §B](../S8-realtime-push/F16-push.md#b-firebase-setup)) | console.firebase.google.com |
 | 2 | Deploy the stacks (~15 min) | `npx cdk deploy SiteLog-Prod SiteLog-Prod-Uptime` |
 | 3 | DNS `A` record `api` → `SiteLog-Prod.PublicIpAddress` | registrar |
-| 4 | Secrets | the `put-parameter` commands of F00c §5, with `/sitelog/prod/` and the **prod** Firebase key |
+| 4 | Secrets | the `put-parameter` commands of F00c §G, with `/sitelog/prod/` and the **prod** Firebase key |
 | 5 | Confirm both alarm emails | inbox |
 
 ```bash

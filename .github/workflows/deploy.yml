@@ -15,7 +15,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The full CI, so a red commit or tag never reaches staging or production.
+  checks:
+    uses: ./.github/workflows/ci.yml
+
   image:
+    needs: checks
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5

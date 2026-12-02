@@ -3,7 +3,7 @@ import { API_GUIDE } from './api-guide/index.js';
 
 const SUMMARY = 'Sync, uploads, realtime and team API for the Site Log iOS and Android apps.';
 
-// The OpenAPI document the apps generate their clients from (docs/openapi.json).
+// The OpenAPI document behind the /docs explorer, kept in docs/openapi.json.
 export const OPENAPI = {
   title: 'Site Log API',
   version: '1.0.0',

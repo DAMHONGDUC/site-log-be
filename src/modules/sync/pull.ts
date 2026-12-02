@@ -1,6 +1,7 @@
 import type pg from 'pg';
 import type { Member, Reach, AccessService } from '../team/index.js';
 import type { Repositories } from '../../data/repositories.js';
+import type { CursorMarks } from './repositories/sync-state-repository.js';
 import { rowToJson } from './case.js';
 import { syncTables, type SyncTable } from './tables.js';
 import { SYNC_SCOPE } from '../../constants/data/sync.js';
@@ -13,6 +14,8 @@ export type PullResult =
       changes: Record<string, Record<string, unknown>[]>;
       nextRev: number;
       hasMore: boolean;
+      // The rev this device's sync started from: sent back on every later pull.
+      baseRev: number;
     };
 
 interface ChangedRow {
@@ -49,6 +52,25 @@ function scopedQuery(
   };
 }
 
+// A pull from 0 is always fine. A later one must restart when its sync began (baseRev) before
+// this member's access changed, or before a purge removed tombstones its cursor had not reached.
+// Judged per device and never cleared, so every device of the member restarts, once each.
+export function needsResync(
+  member: Member,
+  marks: CursorMarks,
+  since: number,
+  baseRev: number | undefined,
+): boolean {
+  if (since === 0) {
+    return false;
+  }
+  if (baseRev === undefined || baseRev < member.accessChangedRev) {
+    return true;
+  }
+
+  return since < marks.purgedThroughRev && baseRev < marks.purgeMarkerRev;
+}
+
 // Everything this member may see that changed after `since`, oldest first, at most `limit` rows.
 // Tombstones (deleted_at set) are included so other devices delete them too.
 export async function pullChanges(
@@ -58,17 +80,15 @@ export async function pullChanges(
   member: Member,
   since: number,
   limit: number,
+  baseRev: number | undefined,
 ): Promise<PullResult> {
-  if (member.resyncRequired) {
-    // Access changed (role or projects): the device rebuilds its store from 0.
-    await repos.members.clearResync(member.uid);
+  const marks = await repos.syncState.cursorMarks();
 
+  if (needsResync(member, marks, since, baseRev)) {
     return { resyncRequired: true };
   }
-  if (since > 0 && since < (await repos.syncState.purgedThroughRev())) {
-    // Tombstones this device never saw are gone: it must start again from 0.
-    return { resyncRequired: true };
-  }
+  // Read before the scan: a row committed meanwhile has a higher rev and comes in a later page.
+  const startedFrom = since === 0 ? marks.lastRev : baseRev!;
 
   const reach = await access.reach(member);
   // Revs are unique company-wide, so the first `limit` rows across all tables are found by
@@ -99,5 +119,5 @@ export async function pullChanges(
     nextRev = item.rev;
   }
 
-  return { resyncRequired: false, changes, nextRev, hasMore };
+  return { resyncRequired: false, changes, nextRev, hasMore, baseRev: startedFrom };
 }

@@ -3,6 +3,16 @@ import type { SqlDb } from '../../../data/drizzle.js';
 import { SYNCED_TABLES, syncCounter } from '../../../data/schema/index.js';
 import { daysAgo } from '../../../data/sql-time.js';
 
+export interface CursorMarks {
+  lastRev: number;
+  // The newest rev the purge removed.
+  purgedThroughRev: number;
+  // The rev given out by that purge: a sync started at or after it never saw those tombstones.
+  purgeMarkerRev: number;
+}
+
+const NO_CURSOR_MARKS: CursorMarks = { lastRev: 0, purgedThroughRev: 0, purgeMarkerRev: 0 };
+
 export interface PurgeResult {
   purged: number;
   // The newest rev removed; 0 when nothing was.
@@ -33,12 +43,17 @@ export class SyncStateRepository {
     return row?.lastRev ?? 0;
   }
 
-  async purgedThroughRev(): Promise<number> {
+  // What a pull needs to judge a cursor: the newest rev, and how far the purge reached.
+  async cursorMarks(): Promise<CursorMarks> {
     const [row] = await this.db
-      .select({ purgedThroughRev: syncCounter.purgedThroughRev })
+      .select({
+        lastRev: syncCounter.lastRev,
+        purgedThroughRev: syncCounter.purgedThroughRev,
+        purgeMarkerRev: syncCounter.purgeMarkerRev,
+      })
       .from(syncCounter);
 
-    return row?.purgedThroughRev ?? 0;
+    return row ?? NO_CURSOR_MARKS;
   }
 
   // Removes tombstones older than the retention window from every synced table. Run it in one
@@ -60,10 +75,13 @@ export class SyncStateRepository {
       }
     }
     if (highestRev > 0) {
-      // Any device whose cursor is behind this rev must resync.
-      await this.db
-        .update(syncCounter)
-        .set({ purgedThroughRev: sql`greatest(${syncCounter.purgedThroughRev}, ${highestRev})` });
+      // A device that started before this purge, with a cursor behind highestRev, must resync.
+      const marker = await this.nextRev();
+
+      await this.db.update(syncCounter).set({
+        purgedThroughRev: sql`greatest(${syncCounter.purgedThroughRev}, ${highestRev})`,
+        purgeMarkerRev: marker,
+      });
     }
 
     return { purged, highestRev };

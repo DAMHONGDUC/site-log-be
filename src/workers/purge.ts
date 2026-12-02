@@ -4,8 +4,8 @@ import { withTransaction } from '../data/pool.js';
 import { createRepositories } from '../data/repositories.js';
 import { LOG } from '../constants/messages/log.js';
 
-// Nightly: removes tombstones older than the retention window. Devices whose cursor is older
-// than the newest purged rev get `resyncRequired` on their next pull.
+// Nightly: removes tombstones older than the retention window. A device that started before
+// the purge, with a cursor older than the newest purged rev, gets `resyncRequired` (see pull.ts).
 export async function purgeTombstones(
   pool: pg.Pool,
   log: Logger,

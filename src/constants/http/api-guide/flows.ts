@@ -14,7 +14,8 @@ const SYNC_PULL = md.blocks(
     `Send ${md.json({ since: 0, limit: 500 })}: ${md.code('since')} is the ${md.code('nextRev')} of the last pull, ${md.code(0)} for a full download.`,
     `Apply ${md.code('changes')} per table. A row with ${md.code('deletedAt')} set is a tombstone: delete it locally.`,
     `${md.code('hasMore: true')} → pull again at once with ${md.code('since = nextRev')}.`,
-    `${md.code('resyncRequired: true')} → the cursor is older than the tombstone purge, or your access changed: wipe synced data and pull from ${md.code(0)}.`,
+    `Keep the ${md.code('baseRev')} a pull from ${md.code(0)} returns, and send it with every later pull (it is echoed back on each page).`,
+    `${md.code('resyncRequired: true')} → your access changed, or the tombstone purge passed your cursor, since that sync began: wipe synced data and pull from ${md.code(0)}.`,
   ]),
   `Every row carries a company-wide ${md.code('rev')} (one counter, locked per push), so no change is ever skipped, whatever the device clocks say.`,
 );

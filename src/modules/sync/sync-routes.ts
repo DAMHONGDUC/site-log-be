@@ -16,6 +16,8 @@ export const syncRoutes: FastifyPluginAsync = async (app) => {
   const PullBody = Type.Object({
     since: Type.Integer({ minimum: 0 }),
     limit: Type.Integer({ minimum: 1, maximum: deps.config.pullPageSizeMax }),
+    // Required once since > 0: the baseRev the first page (since = 0) returned.
+    baseRev: Type.Optional(Type.Integer({ minimum: 0 })),
   });
 
   typed.post(
@@ -30,10 +32,14 @@ export const syncRoutes: FastifyPluginAsync = async (app) => {
         request.member,
         request.body.since,
         request.body.limit,
+        request.body.baseRev,
       );
 
       if (result.resyncRequired) {
-        request.log.info({ uid: request.uid, since: request.body.since }, LOG.sync.pullResync);
+        request.log.info(
+          { uid: request.uid, since: request.body.since, baseRev: request.body.baseRev },
+          LOG.sync.pullResync,
+        );
 
         return { resyncRequired: true };
       }
@@ -48,12 +54,18 @@ export const syncRoutes: FastifyPluginAsync = async (app) => {
           since: request.body.since,
           pulled,
           nextRev: result.nextRev,
+          baseRev: result.baseRev,
           elapsedMs: Date.now() - started,
         },
         LOG.sync.pull,
       );
 
-      return { changes: result.changes, nextRev: result.nextRev, hasMore: result.hasMore };
+      return {
+        changes: result.changes,
+        nextRev: result.nextRev,
+        hasMore: result.hasMore,
+        baseRev: result.baseRev,
+      };
     },
   );
 

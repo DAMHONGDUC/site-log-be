@@ -24,6 +24,7 @@ export const syncCounter = pgTable(TABLE.syncCounter, {
   id: boolean().primaryKey().default(true),
   lastRev: revColumn().notNull().default(0),
   purgedThroughRev: revColumn().notNull().default(0),
+  purgeMarkerRev: revColumn().notNull().default(0),
 });
 
 export const projects = pgTable(TABLE.projects, {

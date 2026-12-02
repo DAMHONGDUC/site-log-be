@@ -1,6 +1,5 @@
 import {
   bigserial,
-  boolean,
   customType,
   jsonb,
   pgEnum,
@@ -12,7 +11,7 @@ import {
 import { PG_ENUM, TABLE } from '../../constants/data/db.js';
 import { MEMBER_EVENT_TYPES } from '../../constants/data/enums.js';
 import { ROLES } from '../../constants/domain/roles.js';
-import { timestamptz } from './columns.js';
+import { revColumn, timestamptz } from './columns.js';
 
 // Team tables (migration 0012, 05-team-and-roles).
 
@@ -25,7 +24,7 @@ export const members = pgTable(TABLE.members, {
   email: text().notNull(),
   name: text().notNull().default(''),
   role: memberRole().notNull(),
-  resyncRequired: boolean().notNull().default(false),
+  accessChangedRev: revColumn().notNull().default(0),
   createdAt: timestamptz().notNull().defaultNow(),
   lastSeenAt: timestamptz(),
   removedAt: timestamptz(),

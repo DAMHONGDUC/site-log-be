@@ -8,7 +8,7 @@ export interface MemberRow {
   email: string;
   name: string;
   role: Role;
-  resyncRequired: boolean;
+  accessChangedRev: number;
   removedAt: Date | null;
 }
 
@@ -33,7 +33,7 @@ export class MemberRepository {
         email: members.email,
         name: members.name,
         role: members.role,
-        resyncRequired: members.resyncRequired,
+        accessChangedRev: members.accessChangedRev,
         removedAt: members.removedAt,
       })
       .from(members)
@@ -128,14 +128,20 @@ export class MemberRepository {
     return row === undefined ? undefined : row.name || row.email;
   }
 
-  // A new member, or a removed one coming back through an invitation.
-  async upsertFromInvitation(uid: string, email: string, name: string, role: Role): Promise<void> {
+  // A new member, or a removed one coming back through an invitation; `rev` marks the change.
+  async upsertFromInvitation(
+    uid: string,
+    email: string,
+    name: string,
+    role: Role,
+    rev: number,
+  ): Promise<void> {
     await this.db
       .insert(members)
-      .values({ uid, email, name, role, resyncRequired: true })
+      .values({ uid, email, name, role, accessChangedRev: rev })
       .onConflictDoUpdate({
         target: members.uid,
-        set: { email, role, removedAt: null, resyncRequired: true },
+        set: { email, role, removedAt: null, accessChangedRev: rev },
       });
   }
 
@@ -150,12 +156,9 @@ export class MemberRepository {
     await this.db.update(members).set({ role }).where(eq(members.uid, uid));
   }
 
-  async requireResync(uid: string): Promise<void> {
-    await this.db.update(members).set({ resyncRequired: true }).where(eq(members.uid, uid));
-  }
-
-  async clearResync(uid: string): Promise<void> {
-    await this.db.update(members).set({ resyncRequired: false }).where(eq(members.uid, uid));
+  // Every device whose sync started before `rev` must resync (role or projects changed).
+  async markAccessChanged(uid: string, rev: number): Promise<void> {
+    await this.db.update(members).set({ accessChangedRev: rev }).where(eq(members.uid, uid));
   }
 
   async touchLastSeen(uid: string): Promise<void> {

@@ -91,6 +91,7 @@ export class InvitationService {
         invite.email,
         nameFromEmail(invite.email),
         invite.role,
+        await repos.syncState.nextRev(),
       );
       await this.team.replaceProjects(repos, uid, invite.projectIds, invite.invitedBy);
       await repos.invitations.markAccepted(invite.id, uid);

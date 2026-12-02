@@ -26,7 +26,7 @@ export class AccessService {
         email: row.email,
         name: row.name,
         role: row.role,
-        resyncRequired: row.resyncRequired,
+        accessChangedRev: row.accessChangedRev,
       },
     };
   }

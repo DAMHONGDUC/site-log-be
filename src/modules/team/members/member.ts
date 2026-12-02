@@ -6,7 +6,8 @@ export interface Member {
   email: string;
   name: string;
   role: Role;
-  resyncRequired: boolean;
+  // A device whose sync started before this rev must resync.
+  accessChangedRev: number;
 }
 
 // 'all' for roles that reach every project; otherwise the projects the member was added to.

@@ -104,7 +104,7 @@ export class TeamService {
         }
       }
       if (roleChanged || diff.added.length + diff.removed.length > 0) {
-        await repos.members.requireResync(uid);
+        await repos.members.markAccessChanged(uid, await repos.syncState.nextRev());
       }
 
       return { role, roleChanged, diff };
@@ -167,7 +167,7 @@ export class TeamService {
         await repos.projectMembers.add(projectId, uid, actor.uid);
       }
       for (const uid of [...added, ...removed]) {
-        await repos.members.requireResync(uid);
+        await repos.members.markAccessChanged(uid, await repos.syncState.nextRev());
         await repos.memberEvents.record({
           actorUid: actor.uid,
           type: MEMBER_EVENT_TYPE.projects_changed,

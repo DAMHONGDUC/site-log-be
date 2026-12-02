@@ -39,12 +39,18 @@ export class KeyMigrationService {
         continue;
       }
       await this.storage.copyObject(upload.objectKey, newKey);
-      await this.db.transaction((repos) =>
-        repos.uploads.renameKey(upload.id, upload.objectKey, newKey),
-      );
+      // Same counter lock as a push, so the new revs commit in order.
+      const rows = await this.db.transaction(async (repos) => {
+        await repos.syncState.lockCounter();
+
+        return repos.uploads.renameKey(upload.id, upload.objectKey, newKey, () =>
+          repos.syncState.nextRev(),
+        );
+      });
+
       await this.storage.deleteObject(upload.objectKey);
       moved += 1;
-      this.log.info({ from: upload.objectKey, to: newKey }, LOG.uploads.keyMoved);
+      this.log.info({ from: upload.objectKey, to: newKey, rows }, LOG.uploads.keyMoved);
     }
     this.log.info({ moved }, LOG.uploads.moveKeysDone);
 

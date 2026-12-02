@@ -249,17 +249,48 @@ export class UploadRepository {
       .orderBy(asc(uploads.completedAt));
   }
 
-  // Points the upload and every synced row that names the old key at the new one.
-  async renameKey(id: string, oldKey: string, newKey: string): Promise<void> {
+  // Points the upload and every synced row that names the old key at the new one. Each synced
+  // row takes a fresh rev from `nextRev`, or devices would never pull the new key.
+  async renameKey(
+    id: string,
+    oldKey: string,
+    newKey: string,
+    nextRev: () => Promise<number>,
+  ): Promise<number> {
+    let touched = 0;
+
     await this.db.update(uploads).set({ objectKey: newKey }).where(eq(uploads.id, id));
-    await this.db.update(captures).set({ remoteKey: newKey }).where(eq(captures.remoteKey, oldKey));
-    await this.db
-      .update(planSheets)
-      .set({ remoteKey: newKey })
-      .where(eq(planSheets.remoteKey, oldKey));
-    await this.db
-      .update(reportBranding)
-      .set({ logoKey: newKey })
-      .where(eq(reportBranding.logoKey, oldKey));
+    for (const row of await this.db
+      .select({ id: captures.id })
+      .from(captures)
+      .where(eq(captures.remoteKey, oldKey))) {
+      await this.db
+        .update(captures)
+        .set({ remoteKey: newKey, rev: await nextRev() })
+        .where(eq(captures.id, row.id));
+      touched += 1;
+    }
+    for (const row of await this.db
+      .select({ id: planSheets.id })
+      .from(planSheets)
+      .where(eq(planSheets.remoteKey, oldKey))) {
+      await this.db
+        .update(planSheets)
+        .set({ remoteKey: newKey, rev: await nextRev() })
+        .where(eq(planSheets.id, row.id));
+      touched += 1;
+    }
+    for (const row of await this.db
+      .select({ id: reportBranding.id })
+      .from(reportBranding)
+      .where(eq(reportBranding.logoKey, oldKey))) {
+      await this.db
+        .update(reportBranding)
+        .set({ logoKey: newKey, rev: await nextRev() })
+        .where(eq(reportBranding.id, row.id));
+      touched += 1;
+    }
+
+    return touched;
   }
 }

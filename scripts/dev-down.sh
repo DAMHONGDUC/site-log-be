@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Stops what npm run dev:all started: the API and worker, then the Postgres and S3 containers.
 # Data stays in the Docker volumes. --colima also stops the Colima VM to give its RAM back.
-# Guide: docs/feature-guide/local-development.md
+# Guide: site-log-docs/docs/guides/backend/local-development.md
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/dev-lib.sh

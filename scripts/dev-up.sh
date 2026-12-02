@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Starts the whole local backend with one command: Docker (Postgres + RustFS), packages,
 # migrations, the bucket, then the API and the worker side by side. Ctrl+C stops both.
-# Guide: docs/feature-guide/local-development.md
+# Guide: site-log-docs/docs/guides/backend/local-development.md
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

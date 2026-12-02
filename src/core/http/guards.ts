@@ -5,9 +5,11 @@ import { forbidden } from '../errors.js';
 
 // preHandlers every route picks from.
 export interface Guards {
-  // A member (valid token + member record).
+  // A member (valid token + member record); the token is not checked for revocation.
   requireUser: preHandlerAsyncHookHandler;
-  // Any Firebase user (accepting an invitation, leaving the company).
+  // A member whose token is also checked for revocation (role-gated routes).
+  requireUserChecked: preHandlerAsyncHookHandler;
+  // Any Firebase user, revocation checked (accepting an invitation, leaving the company).
   requireSignedIn: preHandlerAsyncHookHandler;
 }
 
@@ -20,7 +22,7 @@ export function requireAction(action: Action): preHandlerAsyncHookHandler {
   };
 }
 
-// requireUser, then the role check.
+// requireUserChecked, then the role check.
 export function memberMay(guards: Guards, action: Action): preHandlerAsyncHookHandler[] {
-  return [guards.requireUser, requireAction(action)];
+  return [guards.requireUserChecked, requireAction(action)];
 }

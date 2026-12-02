@@ -22,6 +22,7 @@ import { syncRoutes } from './modules/sync/index.js';
 import { createServices, type Services } from './services.js';
 import type { Storage } from './integrations/storage.js';
 import { APP_DECORATION, REQUEST_UID } from './constants/http/fastify.js';
+import { TOKEN_REVOCATION } from './constants/platform/external.js';
 
 // FCM tokens (~160 chars) travel in the path of DELETE /devices/:token; Fastify's default is 100.
 const MAX_PARAM_LENGTH = 4096;
@@ -100,8 +101,9 @@ export async function buildApp(input: AppInput): Promise<FastifyInstance> {
   await app.register(websocket, { options: { maxPayload: LIMITS.websocketMaxPayloadBytes } });
 
   const guards: Guards = {
-    requireUser: makeRequireUser(input.tokens, services.access),
-    requireSignedIn: makeRequireSignedIn(input.tokens),
+    requireUser: makeRequireUser(input.tokens, services.access, TOKEN_REVOCATION.skip),
+    requireUserChecked: makeRequireUser(input.tokens, services.access, TOKEN_REVOCATION.check),
+    requireSignedIn: makeRequireSignedIn(input.tokens, TOKEN_REVOCATION.check),
   };
 
   app.decorate(APP_DECORATION.deps, deps);

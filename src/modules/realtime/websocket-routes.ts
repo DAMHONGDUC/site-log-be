@@ -10,6 +10,7 @@ import { WS_CLOSE_REASON, WS_MESSAGE, SOCKET_EVENT } from '../../constants/domai
 import { MEMBER_LOOKUP } from '../../constants/domain/team.js';
 import { LOG } from '../../constants/messages/log.js';
 import { UUID_SHAPE } from '../../constants/domain/object-keys.js';
+import { TOKEN_REVOCATION } from '../../constants/platform/external.js';
 
 interface IncomingMessage {
   type?: unknown;
@@ -38,7 +39,7 @@ export const websocketRoutes: FastifyPluginAsync = async (app) => {
         return;
       }
       try {
-        const verified = await deps.tokens.verify(token);
+        const verified = await deps.tokens.verify(token, TOKEN_REVOCATION.check);
         const lookup = await deps.services.access.lookup(verified.uid);
 
         if (lookup.status !== MEMBER_LOOKUP.member) {

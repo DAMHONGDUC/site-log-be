@@ -30,7 +30,8 @@ export interface VerifiedToken {
 
 // Checks a Firebase ID token. Tests pass a fake; production uses Firebase.
 export interface TokenVerifier {
-  verify(token: string): Promise<VerifiedToken>;
+  // checkRevoked: also ask Firebase whether the token was revoked (TOKEN_REVOCATION).
+  verify(token: string, checkRevoked: boolean): Promise<VerifiedToken>;
   deleteUser(uid: string): Promise<void>;
   // Signs the user out everywhere (F19: a removed member).
   revoke(uid: string): Promise<void>;
@@ -55,10 +56,9 @@ export function createFirebaseVerifier(serviceAccountBase64: string): TokenVerif
   const auth = getAuth(firebaseApp);
 
   return {
-    async verify(token: string): Promise<VerifiedToken> {
+    async verify(token: string, checkRevoked: boolean): Promise<VerifiedToken> {
       try {
-        // true = also check that the token was not revoked (sign out everywhere, deleted user)
-        const decoded = await auth.verifyIdToken(token, true);
+        const decoded = await auth.verifyIdToken(token, checkRevoked);
 
         return {
           uid: decoded.uid,
@@ -102,7 +102,7 @@ export function createFirebaseVerifier(serviceAccountBase64: string): TokenVerif
 
 // Token only, no membership: the caller is someone Firebase knows (accepting an invitation).
 // Failures are 401: the app refreshes the token and retries.
-export function makeRequireSignedIn(tokens: TokenVerifier) {
+export function makeRequireSignedIn(tokens: TokenVerifier, checkRevoked: boolean) {
   return async function requireSignedIn(request: FastifyRequest): Promise<void> {
     const header = request.headers.authorization;
 
@@ -112,7 +112,7 @@ export function makeRequireSignedIn(tokens: TokenVerifier) {
     const token = header.slice(HTTP_HEADER.bearerPrefix.length);
 
     try {
-      const verified = await tokens.verify(token);
+      const verified = await tokens.verify(token, checkRevoked);
 
       request.uid = verified.uid;
       request.email = verified.email;
@@ -130,8 +130,12 @@ export function makeRequireSignedIn(tokens: TokenVerifier) {
 // preHandler for every route that needs a member: a valid token, then a member record.
 // Not a member: 403 not_invited (the app shows "Ask an Admin to invite you").
 // Removed member: 401 (signs out). A bad token stays 401, never 403.
-export function makeRequireUser(tokens: TokenVerifier, access: AccessService) {
-  const requireSignedIn = makeRequireSignedIn(tokens);
+export function makeRequireUser(
+  tokens: TokenVerifier,
+  access: AccessService,
+  checkRevoked: boolean,
+) {
+  const requireSignedIn = makeRequireSignedIn(tokens, checkRevoked);
 
   return async function requireUser(request: FastifyRequest): Promise<void> {
     await requireSignedIn(request);

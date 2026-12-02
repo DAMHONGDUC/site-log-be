@@ -7,6 +7,14 @@ export const FIREBASE_AUTH_ERROR = {
   userNotFound: 'auth/user-not-found',
 } as const;
 
+// Whether a token check also asks Firebase if the token was revoked: one network call each time.
+// Only role-gated, account and invitation routes and the WebSocket pay it; a removed member is
+// already refused from the database on every route.
+export const TOKEN_REVOCATION = {
+  check: true,
+  skip: false,
+} as const;
+
 export const FCM = {
   appName: 'push',
   apnsSound: 'default',
@@ -42,6 +50,7 @@ export const SIGNAL = { term: 'SIGTERM', interrupt: 'SIGINT' } as const;
 
 export const HTTP_HEADER = {
   cacheControl: 'cache-control',
+  contentLength: 'content-length',
   noStore: 'no-store',
   bearerPrefix: 'Bearer ',
   // Never logged.

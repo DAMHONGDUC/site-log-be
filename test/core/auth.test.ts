@@ -58,6 +58,19 @@ describe('requireUser', () => {
     expect(response.json().error.code).toBe('not_invited');
   });
 
+  it('asks Firebase about revocation only on role-gated routes', async () => {
+    const before = context.tokens.revocationChecks;
+
+    await call({ authorization: 'Bearer uid:alice' });
+    expect(context.tokens.revocationChecks).toBe(before);
+    await context.app.inject({
+      method: 'GET',
+      url: ApiRoutes.MEMBERS,
+      headers: { authorization: 'Bearer uid:alice' },
+    });
+    expect(context.tokens.revocationChecks).toBe(before + 1);
+  });
+
   it('answers 401 to a removed member', async () => {
     await context.pool.query(`update members set removed_at = now() where uid = 'carol'`);
     const response = await call({ authorization: 'Bearer uid:carol' });

@@ -34,12 +34,17 @@ export function testConfig(overrides: Record<string, string> = {}): Config {
 export class FakeTokens implements TokenVerifier {
   deletedUsers: string[] = [];
   revokedUsers: string[] = [];
+  // How many checks asked for revocation (the Firebase network call).
+  revocationChecks = 0;
 
   async revoke(uid: string) {
     this.revokedUsers.push(uid);
   }
 
-  async verify(token: string) {
+  async verify(token: string, checkRevoked: boolean) {
+    if (checkRevoked) {
+      this.revocationChecks += 1;
+    }
     if (token === 'down') {
       throw new Error('firebase unreachable');
     }

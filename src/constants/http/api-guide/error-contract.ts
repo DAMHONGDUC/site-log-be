@@ -7,7 +7,7 @@ export const ERROR_CONTRACT = [
   {
     status: HTTP_STATUS.badRequest,
     app: 'Permanent: **abort the job**',
-    when: 'Malformed body, bad key, wrong size, missing parts',
+    when: 'Malformed body, bad key, wrong size, missing parts (`bad_request` keeps the 4xx it was raised with, such as `415`)',
     codes: [
       ErrorCode.invalidBody,
       ErrorCode.badRequest,

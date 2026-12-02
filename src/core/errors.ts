@@ -3,7 +3,7 @@ import { ErrorCode } from '../constants/http/error-codes.js';
 import { CLIENT_ERROR_RANGE, HTTP_STATUS } from '../constants/http/http-status.js';
 import { ERROR_TEXT } from '../constants/messages/error-text.js';
 import { LOG } from '../constants/messages/log.js';
-import { FASTIFY_ERROR } from '../constants/platform/external.js';
+import { FASTIFY_ERROR, HTTP_HEADER } from '../constants/platform/external.js';
 
 // The error contract: every error is { "error": { "code", "message" } }, never a stack trace.
 // The iOS app aborts an upload on HTTP_STATUS.badRequest and HTTP_STATUS.notFound, so those are only for permanent problems.
@@ -66,11 +66,18 @@ export function registerErrorHandler(app: FastifyInstance): void {
         .send(errorBody(ErrorCode.invalidBody, error.message));
     }
     if (error.code === FASTIFY_ERROR.bodyTooLarge) {
+      request.log.warn(
+        { url: request.url, contentLength: request.headers[HTTP_HEADER.contentLength] },
+        LOG.http.bodyTooLarge,
+      );
+
       return reply
         .status(HTTP_STATUS.payloadTooLarge)
         .send(errorBody(ErrorCode.bodyTooLarge, ERROR_TEXT.bodyTooLarge));
     }
     if (error.statusCode === HTTP_STATUS.tooManyRequests) {
+      request.log.warn({ url: request.url, ip: request.ip }, LOG.http.rateLimited);
+
       return reply
         .status(HTTP_STATUS.tooManyRequests)
         .send(errorBody(ErrorCode.rateLimited, ERROR_TEXT.tooManyRequests));
@@ -80,12 +87,10 @@ export function registerErrorHandler(app: FastifyInstance): void {
       error.statusCode >= CLIENT_ERROR_RANGE.from &&
       error.statusCode < CLIENT_ERROR_RANGE.below
     ) {
-      // Malformed JSON, wrong content type and similar client mistakes.
-      request.log.warn({ code: error.code }, LOG.http.badRequest);
+      // Malformed JSON, wrong content type and similar: keep the status Fastify chose (400, 415…).
+      request.log.warn({ code: error.code, status: error.statusCode }, LOG.http.badRequest);
 
-      return reply
-        .status(HTTP_STATUS.badRequest)
-        .send(errorBody(ErrorCode.badRequest, error.message));
+      return reply.status(error.statusCode).send(errorBody(ErrorCode.badRequest, error.message));
     }
     request.log.error({ err: error }, LOG.http.unexpected);
 

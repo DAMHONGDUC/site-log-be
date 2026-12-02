@@ -13,6 +13,8 @@ export const LOG = {
     requestFailed: 'request failed',
     invalidBody: 'invalid body',
     badRequest: 'bad request',
+    bodyTooLarge: 'body too large',
+    rateLimited: 'rate limited',
     unexpected: 'unexpected error',
     routeNotFound: 'route not found',
   },

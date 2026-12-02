@@ -35,7 +35,8 @@ const STRING_RULES = [
 ].map((selector) => ({ selector, message: STRING_MESSAGE }));
 
 export default tseslint.config(
-  { ignores: ['dist', 'infra/cdk.out', 'infra/node_modules'] },
+  // .gitnexus/: the local code index (never committed).
+  { ignores: ['dist', 'infra/cdk.out', 'infra/node_modules', '.gitnexus'] },
   js.configs.recommended,
   tseslint.configs.recommended,
   {

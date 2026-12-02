@@ -2,6 +2,8 @@ dist
 coverage
 package-lock.json
 infra/cdk.out
+# The local code index, never committed.
+.gitnexus
 # Docs are formatted by tools/docs/indent-md.py, not Prettier.
 *.md
 .vscode

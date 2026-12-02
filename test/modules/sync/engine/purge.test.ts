@@ -33,15 +33,21 @@ describe('tombstone purge', () => {
       projectMutation(ids.project, '2026-11-01T08:00:00.000Z', 'Tower A'),
       locationMutation('2026-11-01T08:00:00.000Z', 'L1'),
     ]);
+    const before = await pullAs(context, 'alice', 0);
+
     await context.pool.query(`update projects set deleted_at = now() - interval '100 days'`);
     await context.pool.query(`update locations set deleted_at = now() - interval '100 days'`);
 
     const purged = await purgeTombstones(context.pool, createLogger('silent'), 90);
 
     expect(purged).toBe(2);
-    const pulled = await pullAs(context, 'alice', 1);
+    const pulled = await pullAs(context, 'alice', 1, 500, before.baseRev);
 
     expect(pulled).toEqual({ resyncRequired: true });
+    // A device that starts after the purge is never sent back.
+    const fresh = await pullAs(context, 'alice', 0);
+
+    expect((await pullAs(context, 'alice', 1, 500, fresh.baseRev)).resyncRequired).toBeUndefined();
   });
 
   it('keeps recent tombstones', async () => {

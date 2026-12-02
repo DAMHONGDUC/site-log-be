@@ -16,12 +16,19 @@ export async function pushAs(context: TestContext, uid: string, mutations: objec
   return response.json();
 }
 
-export async function pullAs(context: TestContext, uid: string, since: number, limit = 500) {
+// `baseRev` is what a pull from 0 returned; a pull with since > 0 must send it.
+export async function pullAs(
+  context: TestContext,
+  uid: string,
+  since: number,
+  limit = 500,
+  baseRev?: number,
+) {
   const response = await context.app.inject({
     method: 'POST',
     url: ApiRoutes.SYNC_PULL,
     headers: auth(uid),
-    payload: { since, limit },
+    payload: { since, limit, baseRev },
   });
 
   expect(response.statusCode).toBe(200);

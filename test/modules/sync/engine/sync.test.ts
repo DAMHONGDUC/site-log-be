@@ -30,7 +30,8 @@ describe('sync', () => {
   });
 
   const push = (uid: string, mutations: object[]) => pushAs(context, uid, mutations);
-  const pull = (uid: string, since: number, limit = 500) => pullAs(context, uid, since, limit);
+  const pull = (uid: string, since: number, limit = 500, baseRev?: number) =>
+    pullAs(context, uid, since, limit, baseRev);
 
   it('applies a push and returns it on pull, without uid', async () => {
     const result = await push('alice', [
@@ -206,18 +207,47 @@ describe('sync', () => {
 
     expect(first.changes.projects).toHaveLength(3);
     expect(first.hasMore).toBe(true);
-    const second = await pull('alice', first.nextRev, 3);
+    const second = await pull('alice', first.nextRev, 3, first.baseRev);
 
     expect(second.changes.projects).toHaveLength(2);
     expect(second.hasMore).toBe(false);
   });
 
-  it('asks for a full resync when the cursor is older than the purge', async () => {
+  it('asks for a full resync when the purge passed a cursor of an older sync', async () => {
     await push('alice', [projectMutation(ids.project, '2026-11-01T08:00:00.000Z', 'Tower A')]);
-    await context.pool.query('update sync_counter set purged_through_rev = 10');
-    const pulled = await pull('alice', 3);
+    const first = await pull('alice', 0);
 
-    expect(pulled).toEqual({ resyncRequired: true });
+    await context.pool.query(
+      'update sync_counter set last_rev = last_rev + 10, purged_through_rev = 10, purge_marker_rev = last_rev + 10',
+    );
+
+    expect(await pull('alice', first.nextRev, 500, first.baseRev)).toEqual({
+      resyncRequired: true,
+    });
+  });
+
+  it('lets a sync that began after the purge page through it without restarting', async () => {
+    const mutations = [];
+
+    for (let index = 0; index < 4; index += 1) {
+      const id = `10000000-0000-4000-8000-00000000000${index}`;
+
+      mutations.push(projectMutation(id, '2026-11-01T08:00:00.000Z', `P${index}`));
+    }
+    await push('alice', mutations);
+    await context.pool.query(
+      'update sync_counter set last_rev = last_rev + 1, purged_through_rev = 100, purge_marker_rev = last_rev + 1',
+    );
+    const first = await pull('alice', 0, 2);
+    const second = await pull('alice', first.nextRev, 2, first.baseRev);
+
+    expect(second.resyncRequired).toBeUndefined();
+    expect(second.changes.projects).toHaveLength(2);
+    expect(second.baseRev).toBe(first.baseRev);
+  });
+
+  it('asks a device that sends no baseRev with a cursor to restart', async () => {
+    expect(await pull('alice', 3)).toEqual({ resyncRequired: true });
   });
 
   it('answers a batch over the limit and malformed JSON with 400', async () => {

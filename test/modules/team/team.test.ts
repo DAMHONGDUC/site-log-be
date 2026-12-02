@@ -142,8 +142,7 @@ describe('team and roles', () => {
     });
 
     expect(again.json().error.code).toBe('invite_used');
-    // A new member rebuilds from 0, then sees the project.
-    expect(await pullAs(context, 'vu', 0)).toEqual({ resyncRequired: true });
+    // A new member downloads from 0 and sees the project.
     expect((await pullAs(context, 'vu', 0)).changes.projects).toHaveLength(1);
   });
 
@@ -209,6 +208,7 @@ describe('team and roles', () => {
 
   it('changes role and projects in one PATCH, asks for a resync and pushes `access`', async () => {
     await seedProject(context);
+
     await context.pool.query(
       `insert into devices (token, uid, platform) values ('fX3k:APA91b${'b'.repeat(30)}', 'bob', 'ios')`,
     );
@@ -218,11 +218,31 @@ describe('team and roles', () => {
     });
 
     expect(patched.json()).toEqual({ uid: 'bob', role: 'viewer', projectIds: [ids.project] });
-    expect(await pullAs(context, 'bob', 0)).toEqual({ resyncRequired: true });
     const kinds = context.push.sent.map((item) => item.message.kind);
 
     expect(kinds).toEqual(['access', 'access']);
     expect(context.push.sent[1]!.message.deepLink).toBe(`sitelog://project/${ids.project}`);
+  });
+
+  it('sends every device of a member back to 0 after an access change, each once', async () => {
+    await seedProject(context);
+    await call('alice', 'PUT', ApiRoutes.projectMembers(ids.project), { uids: ['bob'] });
+    const phone = await pullAs(context, 'bob', 0);
+    const tablet = await pullAs(context, 'bob', 0);
+
+    expect(phone.nextRev).toBeGreaterThan(0);
+    await call('alice', 'PATCH', ApiRoutes.member('bob'), { role: 'viewer' });
+
+    expect(await pullAs(context, 'bob', phone.nextRev, 500, phone.baseRev)).toEqual({
+      resyncRequired: true,
+    });
+    expect(await pullAs(context, 'bob', tablet.nextRev, 500, tablet.baseRev)).toEqual({
+      resyncRequired: true,
+    });
+    const restarted = await pullAs(context, 'bob', 0);
+    const next = await pullAs(context, 'bob', restarted.nextRev, 500, restarted.baseRev);
+
+    expect(next.resyncRequired).toBeUndefined();
   });
 
   it('never demotes or removes the last Admin', async () => {
@@ -249,7 +269,6 @@ describe('team and roles', () => {
     });
 
     expect(set.json()).toEqual({ projectId: ids.project, uids: ['bob'] });
-    await pullAs(context, 'bob', 0); // clears the resync flag
     expect((await pullAs(context, 'bob', 0)).changes.projects).toHaveLength(1);
     expect((await pullAs(context, 'carol', 0)).changes).toEqual({});
     const inspector = await call('bob', 'PUT', ApiRoutes.projectMembers(ids.project), { uids: [] });

@@ -4,7 +4,7 @@
 
 - The server behind the SiteLog [iOS](https://github.com/DAMHONGDUC/site_log_swift_ui) and [Android](https://github.com/DAMHONGDUC/site-log-android) apps: sign-in check, delta sync, presigned S3 uploads, verification codes, realtime upload state, push (Firebase Cloud Messaging).
 - Node 24 · TypeScript · Fastify · PostgreSQL 16 (Drizzle ORM) · AWS (EC2 + Docker Compose, RDS, S3), infrastructure in AWS CDK.
-- Built step by step from the guides in [docs/feature-guide](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/guides/backend/feature-guide/README.md), sprint by sprint, next to the iOS and Android apps.
+- Built step by step from the guides in [docs/feature-guide](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/guides/feature-guide/README.md), sprint by sprint, next to the iOS and Android apps.
 
 </dd></dl>
 
@@ -26,9 +26,9 @@
 
 <dl><dd>
 
-- The code of S0–S10 is in the repository: every call of [01-api §C](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#c-endpoints), the worker, migrations `0001`–`0012`, the AWS CDK app (`infra/`) and CI. `npm test`: 104 tests green against Postgres 16; format, lint, typecheck, the OpenAPI check, build and `cdk synth` pass.
-- Not running anywhere yet: AWS, Firebase and SES accounts, DNS and the first deploy are still to do ([ROADMAP](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/status/backend-roadmap.md) P0, S0.3, S9, S10.9, P4).
-- S0–S9 code comes from the guides as written; S10 (team and roles) was built from [05-team-and-roles](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/architecture/backend/05-team-and-roles.md) and is described in [F19](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/guides/backend/feature-guide/S10-team-roles/F19-team-roles.md).
+- The code of S0–S10 is in the repository: every call of [01-api §C](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#c-endpoints), the worker, migrations `0001`–`0012`, the AWS CDK app (`infra/`) and CI. `npm test`: 104 tests green against Postgres 16; format, lint, typecheck, the OpenAPI check, build and `cdk synth` pass.
+- Not running anywhere yet: AWS, Firebase and SES accounts, DNS and the first deploy are still to do ([ROADMAP](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/status/backend-roadmap.md) P0, S0.3, S9, S10.9, P4).
+- S0–S9 code comes from the guides as written; S10 (team and roles) was built from [05-team-and-roles](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/architecture/05-team-and-roles.md) and is described in [F19](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/guides/feature-guide/S10-team-roles/F19-team-roles.md).
 
 </dd></dl>
 
@@ -36,7 +36,7 @@
 
 <dl><dd>
 
-- The backend runs on your Mac with Postgres and S3 (RustFS) in Docker; full steps, app wiring and memory tips: [local development](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/guides/backend/local-development.md).
+- The backend runs on your Mac with Postgres and S3 (RustFS) in Docker; full steps, app wiring and memory tips: [local development](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/guides/local-development.md).
 
 ```bash
 cp .env.example .env
@@ -60,17 +60,17 @@ curl localhost:3000/health
 
 | Doc | Holds |
 |---|---|
-| [00-overview](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/architecture/backend/00-overview.md) | What the backend does, architecture, stack, decisions, environments, cost |
-| [01-api](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md) | Every endpoint and message: request, response, errors — the contract the app codes against |
-| [02-database](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/architecture/backend/02-database.md) | Tables, sync columns, keys, migrations |
-| [03-sync-uploads-realtime](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/architecture/backend/03-sync-uploads-realtime.md) | How sync, uploads, verification and the WebSocket channel work inside |
-| [04-aws-operations](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/release/04-aws-operations.md) | AWS resources, configuration, secrets, deploy, logs, alarms, backups |
-| [05-team-and-roles](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/architecture/backend/05-team-and-roles.md) | One company, four roles, project members, invitations, shared sync |
-| [ROADMAP](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/status/backend-roadmap.md) | Plan to finish the backend: phases, steps with hours and ticks, done-when, risks |
-| [Feature guides](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/guides/backend/feature-guide/README.md) | Step-by-step build, one folder per sprint |
-| [Local development](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/guides/backend/local-development.md) | Postgres and S3 (RustFS) in Docker, the API on your Mac, the iOS and Android apps pointed at it |
-| [Local testing with iOS](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/guides/backend/local-testing-with-ios.md) | Run the backend on your Mac and point the simulator or an iPhone at it |
-| [App design](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/design/00-design-plan.md) | No UI here; the app screens the API serves (Team and roles: T1–T8) are in the iOS repo's design pages and the [Figma file](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design) |
+| [00-overview](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/architecture/00-overview.md) | What the backend does, architecture, stack, decisions, environments, cost |
+| [01-api](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md) | Every endpoint and message: request, response, errors — the contract the app codes against |
+| [02-database](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/architecture/02-database.md) | Tables, sync columns, keys, migrations |
+| [03-sync-uploads-realtime](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/architecture/03-sync-uploads-realtime.md) | How sync, uploads, verification and the WebSocket channel work inside |
+| [04-aws-operations](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/release/04-aws-operations.md) | AWS resources, configuration, secrets, deploy, logs, alarms, backups |
+| [05-team-and-roles](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/architecture/05-team-and-roles.md) | One company, four roles, project members, invitations, shared sync |
+| [ROADMAP](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/status/backend-roadmap.md) | Plan to finish the backend: phases, steps with hours and ticks, done-when, risks |
+| [Feature guides](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/guides/feature-guide/README.md) | Step-by-step build, one folder per sprint |
+| [Local development](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/guides/local-development.md) | Postgres and S3 (RustFS) in Docker, the API on your Mac, the iOS and Android apps pointed at it |
+| [Local testing with iOS](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/guides/local-testing-with-ios.md) | Run the backend on your Mac and point the simulator or an iPhone at it |
+| [App design](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/design/00-design-plan.md) | No UI here; the app screens the API serves (Team and roles: T1–T8) are in the iOS repo's design pages and the [Figma file](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design) |
 
 </dd></dl>
 
@@ -78,35 +78,35 @@ curl localhost:3000/health
 
 <dl><dd>
 
-- Every call the apps make: 24 method + path pairs (01-api §C lists them in 23 rows; `PATCH` and `DELETE /members/:uid` share one). The contract (bodies, errors) is [01-api](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md); this list mirrors its [§C](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#c-endpoints) — change both together.
-- Base URL `https://api.<domain>`; `Bearer` = Firebase ID token in `Authorization`; errors follow [§B](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#b-error-contract). The file bytes go straight to S3 with the presigned `PUT` URLs, not through this server.
+- Every call the apps make: 24 method + path pairs (01-api §C lists them in 23 rows; `PATCH` and `DELETE /members/:uid` share one). The contract (bodies, errors) is [01-api](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md); this list mirrors its [§C](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#c-endpoints) — change both together.
+- Base URL `https://api.<domain>`; `Bearer` = Firebase ID token in `Authorization`; errors follow [§B](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#b-error-contract). The file bytes go straight to S3 with the presigned `PUT` URLs, not through this server.
 
 | # | Group | Method | Path | Auth | Does | Spec | Feature |
 |---|---|---|---|---|---|---|---|
-| 1 | Health | `GET` | `/health` | none | Liveness: `200 ok` or `503 database_unreachable` | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#d-health) | F00 |
-| 2 | Account | `DELETE` | `/account` | Bearer | Leave the company: Firebase user, devices, phrases go; company records stay | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#e-account) | F02 · F19 |
-| 3 | Sync | `POST` | `/sync/pull` | Bearer | Changes since a cursor, reachable projects only | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#i-pull) | F04 |
-| 4 | Sync | `POST` | `/sync/push` | Bearer | Apply a batch of mutations; refused ones come back `rejected` | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#ii-push) | F04 |
-| 5 | Uploads and media | `POST` | `/uploads` | Bearer | Begin: one presigned PUT or a multipart plan | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#ii-begin) | F06 · F07 |
-| 6 | Uploads and media | `POST` | `/uploads/:id/parts/refresh` | Bearer | New URLs for expired parts | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#iii-refresh-part-urls-f07) | F07 |
-| 7 | Uploads and media | `POST` | `/uploads/:id/complete` | Bearer | Confirm, record, issue a verification code (idempotent) | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#iv-complete) | F06 |
-| 8 | Uploads and media | `DELETE` | `/uploads/:id` | Bearer | Abort (idempotent) | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#v-abort) | F06 |
-| 9 | Uploads and media | `POST` | `/media/urls` | Bearer | GET URLs for stored files | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#h-media-urls) | F06 |
-| 10 | Verify | `GET` | `/verify/:code` | none | Facts about a code printed in a report | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#i-verify) | F10 |
-| 11 | Realtime and push | `WS` | `/ws` | first message | Live upload state for open sessions | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#k-websocket) | F15 |
-| 12 | Realtime and push | `POST` | `/devices` | Bearer | Register an FCM token | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#j-devices) | F16 |
-| 13 | Realtime and push | `DELETE` | `/devices/:token` | Bearer | Remove it on sign-out | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#j-devices) | F16 |
-| 14 | Team | `GET` | `/me` | Bearer | The caller: role, reachable projects | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#m-team) | F19 |
-| 15 | Team | `GET` | `/members` | Bearer · Admin, Manager | Members with roles and projects, pending invitations | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#m-team) | F19 |
-| 16 | Team | `POST` | `/invitations` | Bearer · Admin | Invite an email with a role and projects | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#m-team) | F19 |
-| 17 | Team | `POST` | `/invitations/accept` | Bearer | Join with an invite token | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#m-team) | F19 |
-| 18 | Team | `GET` | `/invitations/preview/:token` | none | Preview an invite before sign-in (T5): inviter, role, projects, masked email | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#m-team) | F19 |
-| 19 | Team | `POST` | `/invitations/:id/resend` | Bearer · Admin | New token and email; the old link stops working | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#m-team) | F19 |
-| 20 | Team | `DELETE` | `/invitations/:id` | Bearer · Admin | Cancel an invite | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#m-team) | F19 |
-| 21 | Team | `PATCH` | `/members/:uid` | Bearer · Admin | Change a role and / or projects (T3) | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#m-team) | F19 |
-| 22 | Team | `DELETE` | `/members/:uid` | Bearer · Admin | Remove a member | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#m-team) | F19 |
-| 23 | Team | `PUT` | `/projects/:id/members` | Bearer · Admin, Manager | Set who works on a project | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#m-team) | F19 |
-| 24 | Team | `GET` | `/member-events` | Bearer · Admin | Team activity log (T9), newest first, paged | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/api/01-api.md#m-team) | F19 |
+| 1 | Health | `GET` | `/health` | none | Liveness: `200 ok` or `503 database_unreachable` | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#d-health) | F00 |
+| 2 | Account | `DELETE` | `/account` | Bearer | Leave the company: Firebase user, devices, phrases go; company records stay | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#e-account) | F02 · F19 |
+| 3 | Sync | `POST` | `/sync/pull` | Bearer | Changes since a cursor, reachable projects only | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#i-pull) | F04 |
+| 4 | Sync | `POST` | `/sync/push` | Bearer | Apply a batch of mutations; refused ones come back `rejected` | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#ii-push) | F04 |
+| 5 | Uploads and media | `POST` | `/uploads` | Bearer | Begin: one presigned PUT or a multipart plan | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#ii-begin) | F06 · F07 |
+| 6 | Uploads and media | `POST` | `/uploads/:id/parts/refresh` | Bearer | New URLs for expired parts | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#iii-refresh-part-urls-f07) | F07 |
+| 7 | Uploads and media | `POST` | `/uploads/:id/complete` | Bearer | Confirm, record, issue a verification code (idempotent) | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#iv-complete) | F06 |
+| 8 | Uploads and media | `DELETE` | `/uploads/:id` | Bearer | Abort (idempotent) | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#v-abort) | F06 |
+| 9 | Uploads and media | `POST` | `/media/urls` | Bearer | GET URLs for stored files | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#h-media-urls) | F06 |
+| 10 | Verify | `GET` | `/verify/:code` | none | Facts about a code printed in a report | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#i-verify) | F10 |
+| 11 | Realtime and push | `WS` | `/ws` | first message | Live upload state for open sessions | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#k-websocket) | F15 |
+| 12 | Realtime and push | `POST` | `/devices` | Bearer | Register an FCM token | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#j-devices) | F16 |
+| 13 | Realtime and push | `DELETE` | `/devices/:token` | Bearer | Remove it on sign-out | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#j-devices) | F16 |
+| 14 | Team | `GET` | `/me` | Bearer | The caller: role, reachable projects | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#m-team) | F19 |
+| 15 | Team | `GET` | `/members` | Bearer · Admin, Manager | Members with roles and projects, pending invitations | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#m-team) | F19 |
+| 16 | Team | `POST` | `/invitations` | Bearer · Admin | Invite an email with a role and projects | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#m-team) | F19 |
+| 17 | Team | `POST` | `/invitations/accept` | Bearer | Join with an invite token | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#m-team) | F19 |
+| 18 | Team | `GET` | `/invitations/preview/:token` | none | Preview an invite before sign-in (T5): inviter, role, projects, masked email | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#m-team) | F19 |
+| 19 | Team | `POST` | `/invitations/:id/resend` | Bearer · Admin | New token and email; the old link stops working | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#m-team) | F19 |
+| 20 | Team | `DELETE` | `/invitations/:id` | Bearer · Admin | Cancel an invite | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#m-team) | F19 |
+| 21 | Team | `PATCH` | `/members/:uid` | Bearer · Admin | Change a role and / or projects (T3) | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#m-team) | F19 |
+| 22 | Team | `DELETE` | `/members/:uid` | Bearer · Admin | Remove a member | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#m-team) | F19 |
+| 23 | Team | `PUT` | `/projects/:id/members` | Bearer · Admin, Manager | Set who works on a project | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#m-team) | F19 |
+| 24 | Team | `GET` | `/member-events` | Bearer · Admin | Team activity log (T9), newest first, paged | [§](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/01-api.md#m-team) | F19 |
 
 </dd></dl>
 
